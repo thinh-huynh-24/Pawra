@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2145a556e1d74e4dbea5a6a6d2af1c9, type: 3}
+  m_Name: Autumn
+  m_EditorClassIdentifier: Assembly-CSharp::SeasonPresetSO
+  seasonData:
+    seasonName: Autumn
+    dayToChangeSeason: 30
+    isLastSeason: 0
+  weatherChance:
+    normalChance: 0.4
+    rainyChance: 0.5
+    snowyChance: 0
+    stormyChance: 0.05
+    hotChance: 0.05
+  lightingData:
+    ambientColor:
+      serializedVersion: 2
+      key0: {r: 0.31764707, g: 0.30588236, b: 0.40000004, a: 1}
+      key1: {r: 0.9433962, g: 0.8722389, b: 0.84104663, a: 1}
+      key2: {r: 0.2627451, g: 0.45098042, b: 0.54901963, a: 0}
+      key3: {r: 0.003921569, g: 0, b: 0.18039216, a: 0}
+      key4: {r: 0.003921569, g: 0, b: 0.18039216, a: 0}
+      key5: {r: 0.003921569, g: 0, b: 0.18039216, a: 0}
+      key6: {r: 0.003921569, g: 0, b: 0.18039216, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 10987
+      ctime1: 33731
+      ctime2: 55512
+      ctime3: 51850
+      ctime4: 51850
+      ctime5: 51850
+      ctime6: 51850
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+    directionalColor:
+      serializedVersion: 2
+      key0: {r: 0.023529414, g: 0.023529414, b: 0.023529414, a: 1}
+      key1: {r: 1, g: 0.5335085, b: 0.3066038, a: 1}
+      key2: {r: 1.0255718, g: 0.69411767, b: 0.5921569, a: 1}
+      key3: {r: 1, g: 1, b: 1, a: 0}
+      key4: {r: 1.0254822, g: 0.7176471, b: 0.6117647, a: 0}
+      key5: {r: 1, g: 0.3882353, b: 0.30980393, a: 0}
+      key6: {r: 0.31764707, g: 0.09411765, b: 0.16862746, a: 0}
+      key7: {r: 0.023529412, g: 0.023529412, b: 0.023529412, a: 0}
+      ctime0: 5975
+      ctime1: 9252
+      ctime2: 13300
+      ctime3: 33153
+      ctime4: 47224
+      ctime5: 50886
+      ctime6: 56669
+      ctime7: 60331
+      atime0: 0
+      atime1: 65535
+      atime2: 65535
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 2
+      m_ColorSpace: 0
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 2

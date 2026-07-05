@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87e3dc60c6e04d49ad64f96503861ce, type: 3}
+  m_Name: SummerStateSO
+  m_EditorClassIdentifier: Assembly-CSharp::SummerStateSO
+  dataKey: Summer
+  transitions:
+  - conditionKey: IsAutumn
+    targetStateKey: Autumn
+  voidEventTransitions: []
+  seasonPreset: {fileID: 11400000, guid: 13526a0c845ef7746be7d41f7514c810, type: 2}
