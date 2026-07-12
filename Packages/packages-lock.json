@@ -1,11 +1,10 @@
 {
   "dependencies": {
-    "com.community.antigravity-unity": {
-      "version": "https://github.com/usmanbutt-dev/antigravity-unity.git",
+    "com.unity.2d.sprite": {
+      "version": "1.0.0",
       "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "9d13ba48c1e2f2d3628e4728b07b65ace21c975a"
+      "source": "builtin",
+      "dependencies": {}
     },
     "com.unity.ai.navigation": {
       "version": "2.0.12",
@@ -78,6 +77,15 @@
         "com.unity.test-framework": "1.1.33"
       },
       "url": "https://packages.unity.com"
+    },
+    "com.unity.ides": {
+      "version": "https://github.com/dunward/com.unity.ides.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.test-framework": "1.1.9"
+      },
+      "hash": "6d02147fb5181de0b39db25efb599b16d8d67ef5"
     },
     "com.unity.inputsystem": {
       "version": "1.19.0",

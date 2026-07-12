@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build PDF from LaTeX",
+            "type": "shell",
+            "command": "C:/Users/thinh/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe -interaction=nonstopmode C:/Users/thinh/Documents/GitHub/Pawra/Report/Report.tex",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

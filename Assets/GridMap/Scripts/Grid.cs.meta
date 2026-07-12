@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 8576d293bd091e64aa057b3e951af0fb
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - gridDebugObjectPrefab: {fileID: 4419034109037983286, guid: 52ecd3dd32e381f49830df97aec840b9, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

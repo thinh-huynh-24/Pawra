@@ -1,0 +1,319 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- CẤU HÌNH GÓI TIẾNG VIỆT & PHÔNG CHỮ ---
+\usepackage[utf8]{vietnam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+
+% --- CẤU HÌNH CODE SNIPPETS (C\#) ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% --- LIÊN KẾT HÌNH ẢNH VÀ MỤC LỤC ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Báo cáo kỹ thuật game Pawra},
+}
+
+\begin{document}
+
+\tableofcontents
+\newpage
+
+\section{Thiết kế hệ thống}
+
+Kiến trúc hệ thống được thiết kế theo hướng giảm phụ thuộc chéo (coupling), tăng tính mô-đun để dễ dàng nâng cấp và bảo trì.
+
+\subsection{Kiến trúc phân lớp (Layered Architecture)}
+
+Hệ thống được thiết kế theo mô hình \textbf{Layered Architecture} nhằm phân tách trách nhiệm giữa các thành phần, giảm mức độ phụ thuộc và nâng cao khả năng bảo trì, mở rộng. Kiến trúc gồm bốn tầng chính: \textbf{Presentation}, \textbf{Gameplay}, \textbf{Configuration} và \textbf{Core}, trong đó mỗi tầng đảm nhiệm một vai trò riêng và chỉ giao tiếp với các tầng bên dưới theo nguyên tắc phụ thuộc một chiều.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth,keepaspectratio]{Picture/Open Layered Architecture Diagram.png}
+\caption{Sơ đồ kiến trúc phân lớp (Layered Architecture)}
+\end{figure}
+
+\subsection{Nguyên tắc phụ thuộc mã nguồn (Dependency Rule)}
+
+Hệ thống áp dụng mô hình \textbf{Relaxed Layered Architecture (Open Layered Architecture)}. Khác với kiến trúc phân lớp đóng (\textit{Strict Layered Architecture}), mô hình này cho phép một tầng truy cập trực tiếp đến các thành phần của bất kỳ tầng nào phía dưới khi cần thiết. Cách tổ chức này giúp giảm số lượng lớp trung gian, đồng thời vẫn duy trì sự độc lập giữa các tầng.
+
+Trong kiến trúc này, các tầng thấp hơn không phụ thuộc vào các tầng phía trên. Việc trao đổi thông tin theo chiều ngược lại được thực hiện thông qua cơ chế \textbf{Event-Driven} sử dụng \textbf{ScriptableObject Event Channel}, giúp giảm sự phụ thuộc trực tiếp giữa các thành phần và tăng khả năng mở rộng của hệ thống.
+
+\subsubsection{Vai trò của các tầng kiến trúc}
+
+\begin{enumerate}
+    \item \textbf{Presentation Layer}:
+    \begin{itemize}
+        \item Tiếp nhận dữ liệu đầu vào từ người chơi và hiển thị trạng thái của hệ thống.
+        \item Quản lý giao diện người dùng (HUD/UI), hiệu ứng hình ảnh (VFX) và chuyển đổi dữ liệu từ Unity Input System thành các sự kiện phục vụ tầng Gameplay.
+        \item Không chứa logic nghiệp vụ.
+    \end{itemize}
+
+    \item \textbf{Gameplay Layer}:
+    \begin{itemize}
+        \item Chứa toàn bộ logic nghiệp vụ của trò chơi.
+        \item Xử lý các hệ thống chính như điều khiển người chơi, thời gian, mùa, thời tiết và ánh sáng.
+        \item Tiếp nhận dữ liệu từ Presentation Layer, sử dụng dữ liệu cấu hình từ Configuration Layer và phát các sự kiện cập nhật trạng thái.
+    \end{itemize}
+
+    \item \textbf{Configuration Layer}:
+    \begin{itemize}
+        \item Lưu trữ các dữ liệu cấu hình dưới dạng \textbf{ScriptableObject}, bao gồm tham số gameplay, dữ liệu runtime, Event Channel và cấu hình Input.
+        \item Tách biệt dữ liệu khỏi mã nguồn, cho phép thay đổi tham số mà không cần chỉnh sửa chương trình.
+    \end{itemize}
+
+    \item \textbf{Core Layer}:
+    \begin{itemize}
+        \item Cung cấp các thành phần nền tảng dùng chung cho toàn bộ hệ thống.
+        \item Bao gồm \textbf{State Framework}, \textbf{Event System}, \textbf{Generic Database} và các lớp tiện ích.
+        \item Độc lập với logic nghiệp vụ, hỗ trợ tái sử dụng trong các hệ thống hoặc dự án khác.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Tầng Hiển thị \& Nhập liệu (Presentation Layer)}
+
+Presentation Layer là tầng giao tiếp trực tiếp với người chơi, chịu trách nhiệm tiếp nhận dữ liệu đầu vào và hiển thị trạng thái của hệ thống. Thành phần của Presentation Layer bao gồm:
+
+\begin{itemize}
+    \item \textbf{Input Reader}: Tiếp nhận tín hiệu từ Unity Input System và chuyển đổi thành các sự kiện hoặc dữ liệu chuẩn hóa để Gameplay Layer xử lý.
+    \item \textbf{Game UI / HUD}: Hiển thị thông tin trạng thái của trò chơi. Giao diện được cập nhật thông qua việc lắng nghe các Event Channel.
+    \item \textbf{Visual Effects (VFX)}: Quản lý việc hiển thị các hiệu ứng đồ họa như mưa, tuyết và các hiệu ứng môi trường khác.
+\end{itemize}
+
+\subsection{Tầng Nghiệp vụ (Gameplay Layer)}
+
+Gameplay Layer là tầng xử lý toàn bộ logic nghiệp vụ của trò chơi. Các thành phần trong tầng giao tiếp với nhau chủ yếu thông qua Event Channel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Picture/Gameplay Layer Diagram.png}
+\caption{Sơ đồ Component Gameplay Layer}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Environment System}: Quản lý các yếu tố môi trường bao gồm thời gian, mùa, thời tiết và ánh sáng.
+    \item \textbf{Player System}: Quản lý điều khiển di chuyển, trạng thái và thể lực của người chơi.
+    \item \textbf{VFX System}: Quản lý việc khởi tạo, cập nhật và giải phóng các hiệu ứng hình ảnh.
+\end{itemize}
+
+\subsection{Tầng Cấu hình \& Tài nguyên (Configuration Layer)}
+
+Configuration Layer chịu trách nhiệm quản lý các dữ liệu cấu hình và tài nguyên dưới dạng ScriptableObject.
+
+\subsubsection{Tổ chức tài nguyên ScriptableObject}
+
+\begin{itemize}
+    \item \texttt{Controller/}: Lưu trữ cấu hình đầu vào của Unity Input System.
+    \item \texttt{Event/}: Chứa các Event Channel phục vụ giao tiếp giữa các thành phần.
+    \item \texttt{Lighting/}: Lưu trữ cấu hình ánh sáng và môi trường.
+    \item \texttt{Player/}: Chứa dữ liệu cấu hình người chơi.
+    \item \texttt{Season/}, \texttt{Time/}, \texttt{Weather/}: Lưu trữ dữ liệu cấu hình và trạng thái của các hệ thống môi trường.
+    \item \texttt{VFX/}: Chứa cơ sở dữ liệu các hiệu ứng hình ảnh.
+\end{itemize}
+
+\subsubsection{Sơ đồ tương tác tài nguyên (Asset Interaction Diagram)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Picture/Asset Interaction Diagram.png}
+\caption{Sơ đồ tương tác tài nguyên (Asset Interaction Diagram)}
+\end{figure}
+
+\subsection{Tầng Nền tảng (Core Layer)}
+
+Core Layer cung cấp các thành phần nền tảng được sử dụng chung trong toàn bộ hệ thống, gồm ba thành phần chính.
+
+\subsubsection{State Framework (Khung máy trạng thái FSM)}
+
+State Framework được xây dựng theo mô hình \textbf{Finite State Machine (FSM)} kết hợp với ScriptableObject.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Picture/FSM State Hierarchy Diagram.png}
+\caption{Cấu trúc kế thừa và vòng đời của State Framework}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{BaseState}: Lớp cơ sở định nghĩa vòng đời trạng thái qua \texttt{EnterState()}, \texttt{ExitState()} và \texttt{CheckTransitions()}.
+    \item \textbf{StaticStateSO} và \textbf{ActiveStateSO}: Hỗ trợ các trạng thái có hoặc không cần cập nhật theo frame.
+    \item \textbf{BaseEventStateSO}, \textbf{StaticEventStateSO}, \textbf{ActiveEventStateSO}: Mở rộng chuyển trạng thái dựa trên Event Channel.
+    \item \textbf{BaseStateManager}: Quản lý trạng thái hiện tại, thực hiện cập nhật và chuyển đổi trạng thái.
+\end{itemize}
+
+\subsubsection{Event System (Hệ thống sự kiện phi tập trung)}
+
+Event System được xây dựng dựa trên mô hình Event Channel sử dụng ScriptableObject.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Picture/Event Flow Diagram.png}
+\caption{Sơ đồ liên kết truyền tin sự kiện (Event Flow)}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{VoidEventChannelSO}: Phát sự kiện không kèm dữ liệu.
+    \item \textbf{BaseSingleParameterEventChannelSO$\langle$T$\rangle$}: Phát sự kiện kèm một tham số kiểu \texttt{T}.
+\end{itemize}
+
+\subsubsection{Generic Database (Hệ thống cơ sở dữ liệu ScriptableObject)}
+
+Generic Database quản lý và tra cứu các ScriptableObject theo khóa định danh.
+
+\begin{itemize}
+    \item \textbf{IKeyedData$\langle$K$\rangle$}: Định nghĩa khóa định danh của dữ liệu.
+    \item \textbf{BaseDataSO}: Lớp cơ sở của các ScriptableObject có khóa định danh.
+    \item \textbf{IDatabase$\langle$T, K$\rangle$}: Định nghĩa giao diện tra cứu dữ liệu.
+    \item \textbf{BaseDatabaseSO$\langle$T, K$\rangle$}: Quản lý tập dữ liệu và cung cấp chức năng truy xuất theo khóa.
+\end{itemize}
+
+Trong quá trình khởi tạo, danh sách dữ liệu được chuyển thành \texttt{Dictionary$\langle$K, T$\rangle$} để tối ưu việc tra cứu trong thời gian chạy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{Picture/Database Flow Diagram.png}
+\caption{Quy trình luồng dữ liệu của Database tĩnh (Database Flow)}
+\end{figure}
+
+\section{Các hệ thống đã hoàn thành}
+
+\subsection{Time System (Hệ thống thời gian)}
+
+\textbf{Time System} chịu trách nhiệm quản lý chu kỳ thời gian trong trò chơi theo trình tự \textbf{phút $\rightarrow$ giờ $\rightarrow$ ngày $\rightarrow$ năm}. Dữ liệu thời gian được lưu trữ tập trung trong \texttt{DateAndTimeSO}, giúp các hệ thống truy cập và đồng bộ trạng thái.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Picture/Time Progression & Season Transition Sequence Diagram.png}
+\caption{Sơ đồ Tuần tự Tăng thời gian và Phản hồi Chuyển mùa}
+\end{figure}
+
+\subsubsection{Nguyên lý hoạt động}
+\begin{itemize}
+    \item \texttt{TimeManager} cập nhật thời gian theo chu kỳ trong \texttt{TickLogicSO}. Khi đủ điều kiện, hệ thống tăng một phút trong \texttt{DateAndTimeSO} và phát sự kiện \texttt{onTimeChanged}.
+    \item Khi số phút đạt \textbf{60}, hệ thống reset phút về 0, tăng giờ lên 1 và phát \texttt{onHourChanged}.
+    \item Khi số giờ đạt \textbf{24}, hệ thống reset giờ về 0, tăng ngày và phát \texttt{onDayChanged}.
+    \item Khi nhận sự kiện chuyển mùa, hệ thống kiểm tra và đặt lại ngày nếu cần, đồng thời tăng năm và phát \texttt{onDateChanged}.
+\end{itemize}
+
+\subsection{Weather System (Hệ thống thời tiết)}
+
+\textbf{Weather System} quản lý quá trình chuyển đổi giữa các trạng thái thời tiết dựa trên mô hình FSM kết hợp cơ chế lựa chọn ngẫu nhiên theo trọng số (Weighted Random).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{Picture/Weather State Diagram.png}
+\caption{Sơ đồ trạng thái thời tiết}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Picture/Weather Transition Sequence Diagram.png}
+\caption{Sơ đồ Tuần tự Chuyển đổi Thời tiết}
+\end{figure}
+
+\subsubsection{Nguyên lý hoạt động}
+\begin{itemize}
+    \item \texttt{WeatherManager} lắng nghe \texttt{onHourChanged}. Mỗi giờ trôi qua, thời lượng thời tiết hiện tại giảm một đơn vị.
+    \item Khi thời lượng kết thúc, hệ thống thực hiện \textbf{Weighted Random} để chọn thời tiết mới dựa trên xác suất cấu hình của mùa hiện tại.
+    \item Sau khi chuyển trạng thái, \texttt{WeatherManager} phát sự kiện \texttt{onWeatherChangedEvent} để đồng bộ với VFX System và HUD.
+\end{itemize}
+
+\subsection{Season System (Hệ thống mùa)}
+
+\textbf{Season System} quản lý chu kỳ chuyển đổi giữa bốn mùa \textbf{Xuân}, \textbf{Hạ}, \textbf{Thu} và \textbf{Đông} dựa trên FSM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Picture/Season Cycle State Diagram.png}
+\caption{Sơ đồ trạng thái chu kỳ Mùa (Season Cycle FSM)}
+\end{figure}
+
+\subsubsection{Nguyên lý hoạt động}
+\begin{itemize}
+    \item \texttt{SeasonManager} lắng nghe \texttt{onDayChanged}. Khi số ngày đạt giới hạn trong \texttt{SeasonPresetSO}, kích hoạt chuyển mùa qua FSM.
+    \item Sau khi chuyển trạng thái, hệ thống phát \texttt{onSeasonWeatherChanged} và \texttt{onSeasonDataChanged} để đồng bộ với Weather System.
+\end{itemize}
+
+\subsection{Lighting System (Hệ thống chiếu sáng)}
+
+\textbf{Lighting System} mô phỏng chu kỳ ánh sáng theo thời gian. Hệ thống cập nhật hướng chiếu sáng, cường độ ánh sáng môi trường và các tham số sương mù.
+
+\subsubsection{Sơ đồ luồng nội suy tham số ánh sáng (Lighting Parameter Interpolation Flow):}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Picture/Lighting Parameter Interpolation Flow Diagram.png}
+\caption{Sơ đồ luồng nội suy tham số ánh sáng}
+\end{figure}
+
+\subsubsection{Nguyên lý hoạt động}
+\begin{itemize}
+    \item \texttt{LightingManager} lắng nghe \texttt{onTimeChanged} để cập nhật chiếu sáng. Góc quay X của mặt trời được tính theo công thức:
+    $$\theta = \left(\text{Hour} + \frac{\text{Minute}}{60}\right) \times \frac{360^{\circ}}{24} - 90^{\circ}$$
+    \item Góc quay được nội suy mượt mà qua \texttt{Quaternion.Slerp} để xoay Directional Light.
+    \item Màu sắc và cường độ ánh sáng môi trường cùng sương mù được nội suy qua biến chuẩn hóa:
+    $$t = \text{Clamp01}\left(\sin\left(\theta_{\text{EulerX}} \times \frac{\pi}{180}\right)\right)$$
+\end{itemize}
+
+\subsection{Player Controller (Hệ thống điều khiển nhân vật)}
+
+\textbf{Player Controller} tiếp nhận phím bấm, xử lý di chuyển vật lý và quản lý thể lực (Stamina). Hệ thống hoạt động theo mô hình FSM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{Picture/Player Movement State Diagram.png}
+\caption{Sơ đồ Trạng thái Di chuyển của Người chơi (FSM)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Picture/Sprint & Stamina Sequence Diagram.png}
+\caption{Sơ đồ Tuần tự Tiêu hao Thể lực khi Chạy}
+\end{figure}
+
+\subsubsection{Nguyên lý hoạt động}
+\begin{itemize}
+    \item \texttt{PlayerMoveControl} nhận dữ liệu từ Input Reader, xử lý hướng di chuyển theo góc nhìn camera và điều khiển nhân vật thông qua \texttt{Rigidbody}.
+    \item Trạng thái di chuyển (đứng yên, đi bộ, chạy nhanh) được quản lý bằng FSM dựa trên dữ liệu đầu vào và lượng thể lực.
+    \item \texttt{PlayerStaminaController} giảm thể lực khi chạy và phát \texttt{onStaminaChanged} để đồng bộ với HUD UI.
+\end{itemize}
+
+\subsection{VFX System (Hệ thống hiệu ứng hình ảnh)}
+
+\textbf{VFX System} quản lý việc khởi tạo, cập nhật và giải phóng các hiệu ứng hình ảnh.
+
+\begin{itemize}
+    \item \texttt{VFXManager} quản lý tập trung việc khởi tạo và giải phóng hiệu ứng. Hiệu ứng có thời lượng được tự động hủy qua Coroutine.
+    \item \texttt{WeatherVFXManager} quản lý hiệu ứng môi trường (mưa, tuyết) thông qua Dictionary để tăng tốc truy cập.
+    \item Khi nhận sự kiện thay đổi thời tiết, \texttt{WeatherVFXManager} kích hoạt hiệu ứng tương ứng và tắt các hiệu ứng không sử dụng.
+\end{itemize}
+
+\end{document}
