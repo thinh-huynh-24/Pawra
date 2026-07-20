@@ -8,9 +8,12 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
 {
     // --- CÁC SỰ KIỆN CHO PLAYER (GAMEPLAY) ---
     public event Action<Vector2> MoveEvent;
-    public event Action JumpEvent;
+    public event Action UseToolsEvent;
+    public event Action InteractEvent;
     public event Action<Vector2> LookEvent;
     public event Action SprintEvent;
+    public event Action<int> QuickSlotEvent;
+    public event Action<bool> SwitchToolEvent;
     // public event Action OpenInventoryEvent;
 
     // --- CÁC SỰ KIỆN CHO UI ---
@@ -34,6 +37,7 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
     public event Action IEndDraggItemEvent;
     public event Action IRotateItemEvent;
     public event Action InventoryShiftEvent;
+    public event Action<int> InventorySetQuickSlotEvent;
 
     private PlayerInputActions _inputActions;
 
@@ -118,7 +122,7 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
         }
 
         _inputActions.Player.Disable(); // Tắt bộ phím nhân vật (Nhân vật tự đứng yên)
-        _inputActions.UI.Enable();     // Bật bộ phím điều khiển UI
+        _inputActions.UI.Disable();     // Tắt bộ phím điều khiển UI
         _inputActions.Inventory.Enable(); // Bật bộ phím điều khiển Inventory
         //Debug.Log("Đã chuyển sang chế độ: ĐIỀU KHIỂN INVENTORY");
 
@@ -148,18 +152,19 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed)
-            JumpEvent?.Invoke();
+        throw new NotImplementedException();
     }
 
-    public void OnAttack(InputAction.CallbackContext context)
+    public void OnUseTools(InputAction.CallbackContext context)
     {
-        throw new NotImplementedException();
+        if (context.performed)
+            UseToolsEvent?.Invoke();
     }
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        throw new NotImplementedException();
+        if (context.performed)
+            InteractEvent?.Invoke();
     }
 
     public void OnCrouch(InputAction.CallbackContext context)
@@ -186,6 +191,46 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
     public void OnLook(InputAction.CallbackContext context)
     {
         LookEvent?.Invoke(context.ReadValue<Vector2>());
+    }
+
+    public void OnQuickSlot(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            // 1. Lấy tên của phím vừa bấm (ví dụ: "1", "2", "digit3"...)
+            string keyName = context.control.name;
+
+            // 2. Bóc lấy ký tự cuối cùng (luôn là số)
+            char lastChar = keyName[keyName.Length - 1];
+
+            // 3. Chuyển thành số nguyên thực sự
+            if (int.TryParse(lastChar.ToString(), out int slotNumber))
+            {
+                // 4. Bắn Event đi kèm với số slot vừa bấm
+                QuickSlotEvent?.Invoke(slotNumber);
+            }
+        }
+    }
+
+    public void OnSwitchTool(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            // Đọc giá trị Vector2 của chuột
+            Vector2 scrollValue = context.ReadValue<Vector2>();
+
+            // scrollValue.y sẽ dương khi cuộn lên, âm khi cuộn xuống
+            if (scrollValue.y > 0f)
+            {
+                // Người chơi cuộn lên -> Tăng slot
+                SwitchToolEvent?.Invoke(true);
+            }
+            else if (scrollValue.y < 0f)
+            {
+                // Người chơi cuộn xuống -> Giảm slot
+                SwitchToolEvent?.Invoke(false);
+            }
+        }
     }
 
     // --- THỰC THI INTERFACE CHO MAP: UI ---
@@ -288,6 +333,24 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
     {
         if (context.performed)
             InventoryShiftEvent?.Invoke();
+    }
+    public void OnInventorySetQuickSlot(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            // 1. Lấy tên của phím vừa bấm (ví dụ: "1", "2", "digit3"...)
+            string keyName = context.control.name;
+
+            // 2. Bóc lấy ký tự cuối cùng (luôn là số)
+            char lastChar = keyName[keyName.Length - 1];
+
+            // 3. Chuyển thành số nguyên thực sự
+            if (int.TryParse(lastChar.ToString(), out int slotNumber))
+            {
+                // 4. Bắn Event đi kèm với số slot vừa bấm
+                InventorySetQuickSlotEvent?.Invoke(slotNumber);
+            }
+        }
     }
 
 

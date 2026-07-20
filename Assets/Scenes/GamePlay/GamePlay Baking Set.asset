@@ -1,0 +1,2165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4881f9a2c4d568047b316028d20a8dca, type: 3}
+  m_Name: GamePlay Baking Set
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolumeBakingSet
+  m_SceneBakeData:
+    m_Keys:
+    - 99c9720ab356a0642a771bea13969a05
+    m_Values:
+    - hasProbeVolume: 1
+      bakeScene: 1
+      bounds:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 81, y: 81, z: 81}
+  singleSceneMode: 1
+  dialogNoProbeVolumeInSetShown: 0
+  settings:
+    m_Version: 1
+    dilationSettings:
+      enableDilation: 0
+      dilationDistance: 1
+      dilationValidityThreshold: 0.25
+      dilationIterations: 1
+      squaredDistWeighting: 1
+    virtualOffsetSettings:
+      useVirtualOffset: 1
+      validityThreshold: 0.12400001
+      outOfGeoOffset: 0.048
+      searchMultiplier: 1.49
+      rayOriginBias: -0.0027
+      collisionMask:
+        serializedVersion: 2
+        m_Bits: 4294967291
+  m_SceneGUIDs:
+  - 99c9720ab356a0642a771bea13969a05
+  obsoleteScenesToNotBake: []
+  m_LightingScenarios:
+  - 00-00
+  - 01-00
+  - 02-00
+  - 03-00
+  - 04-00
+  - 05-00
+  - 06-00
+  - 07-00
+  - 08-00
+  - 09-00
+  - 10-00
+  - 11-00
+  - 12-00
+  - 13-00
+  - 14-00
+  - 15-00
+  - 16-00
+  - 17-00
+  - 18-00
+  - 19-00
+  - 20-00
+  - 21-00
+  - 22-00
+  - 23-00
+  - 24-00
+  cellDescs:
+    m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+    m_Values:
+    - position: {x: -1, y: -1, z: -1}
+      index: 0
+      probeCount: 3648
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 1
+      bricksCount: 57
+      indirectionEntryInfo:
+      - positionInBricks: {x: -27, y: -27, z: -27}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: -1, y: -1, z: 0}
+      index: 9
+      probeCount: 4608
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 1
+      bricksCount: 72
+      indirectionEntryInfo:
+      - positionInBricks: {x: -27, y: -27, z: 0}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: -1, y: 0, z: -1}
+      index: 3
+      probeCount: 15488
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 2
+      bricksCount: 242
+      indirectionEntryInfo:
+      - positionInBricks: {x: -27, y: 0, z: -27}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: -1, y: 0, z: 0}
+      index: 12
+      probeCount: 15296
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 2
+      bricksCount: 239
+      indirectionEntryInfo:
+      - positionInBricks: {x: -27, y: 0, z: 0}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: 0, y: -1, z: -1}
+      index: 1
+      probeCount: 320
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 1
+      bricksCount: 5
+      indirectionEntryInfo:
+      - positionInBricks: {x: 0, y: -27, z: -27}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: 0, y: -1, z: 0}
+      index: 10
+      probeCount: 2112
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 1
+      bricksCount: 33
+      indirectionEntryInfo:
+      - positionInBricks: {x: 0, y: -27, z: 0}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: 0, y: 0, z: -1}
+      index: 4
+      probeCount: 8768
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 2
+      bricksCount: 137
+      indirectionEntryInfo:
+      - positionInBricks: {x: 0, y: 0, z: -27}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+    - position: {x: 0, y: 0, z: 0}
+      index: 13
+      probeCount: 8768
+      minSubdiv: 0
+      indexChunkCount: 91
+      shChunkCount: 2
+      bricksCount: 137
+      indirectionEntryInfo:
+      - positionInBricks: {x: 0, y: 0, z: 0}
+        minSubdiv: 0
+        minBrickPos: {x: 0, y: 0, z: 0}
+        maxBrickPosPlusOne: {x: 28, y: 28, z: 28}
+        hasMinMax: 1
+        hasOnlyBiggerBricks: 0
+  m_SerializedPerSceneCellList:
+  - sceneGUID: 99c9720ab356a0642a771bea13969a05
+    cellList: 0000000009000000030000000c000000010000000a000000040000000d000000
+  cellSharedDataAsset:
+    m_AssetGUID: 857d0c0aa51230446a40169e6a34f7ed
+    m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\857d0c0aa51230446a40169e6a34f7ed.bytes
+    m_ElementSize: 8192
+    m_StreamableCellDescs:
+      m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+      m_Values:
+      - offset: 0
+        elementCount: 1
+      - offset: 8192
+        elementCount: 1
+      - offset: 16384
+        elementCount: 2
+      - offset: 32768
+        elementCount: 2
+      - offset: 49152
+        elementCount: 1
+      - offset: 57344
+        elementCount: 1
+      - offset: 65536
+        elementCount: 2
+      - offset: 81920
+        elementCount: 2
+    m_Asset: {fileID: 4900000, guid: 857d0c0aa51230446a40169e6a34f7ed, type: 3}
+  scenarios:
+    m_Keys:
+    - 17-00
+    - 07-00
+    - 09-00
+    - 11-00
+    - 13-00
+    - 15-00
+    - 00-00
+    - 01-00
+    - 02-00
+    - 03-00
+    - 04-00
+    - 05-00
+    - 06-00
+    - 08-00
+    - 10-00
+    - 12-00
+    - 14-00
+    - 16-00
+    - 18-00
+    - 19-00
+    - 20-00
+    - 21-00
+    - 22-00
+    - 23-00
+    - 24-00
+    m_Values:
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 2b0d22eb2b8991346966d6a6390bd690
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\2b0d22eb2b8991346966d6a6390bd690.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 2b0d22eb2b8991346966d6a6390bd690, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 6b546ce539b8f844ab0c6d905937266e
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\6b546ce539b8f844ab0c6d905937266e.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 6b546ce539b8f844ab0c6d905937266e, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: f9c7a74cc8e1ae9409bda05e93fddc0b
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\f9c7a74cc8e1ae9409bda05e93fddc0b.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: f9c7a74cc8e1ae9409bda05e93fddc0b, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 31f9fa85fbb5aac4eb33cafb78ddef21
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\31f9fa85fbb5aac4eb33cafb78ddef21.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 31f9fa85fbb5aac4eb33cafb78ddef21, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: aed71d9772f78e44b8ee62c92f3185c7
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\aed71d9772f78e44b8ee62c92f3185c7.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: aed71d9772f78e44b8ee62c92f3185c7, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: afec211f21bb1bf46b8499995023a312
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\afec211f21bb1bf46b8499995023a312.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: afec211f21bb1bf46b8499995023a312, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 3f22ed62dbe84364cb3ac602d4debe7e
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\3f22ed62dbe84364cb3ac602d4debe7e.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 3f22ed62dbe84364cb3ac602d4debe7e, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: affe2e4e34044f9499dd414316531d14
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\affe2e4e34044f9499dd414316531d14.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: affe2e4e34044f9499dd414316531d14, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 82f2eca77be89c6409427b4076c82c76
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\82f2eca77be89c6409427b4076c82c76.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 82f2eca77be89c6409427b4076c82c76, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 2d3b4de0fcf25c24face2d35ec8fb792
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\2d3b4de0fcf25c24face2d35ec8fb792.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 2d3b4de0fcf25c24face2d35ec8fb792, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 7956359323164d942a0c162e01acb120
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\7956359323164d942a0c162e01acb120.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 7956359323164d942a0c162e01acb120, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 0c63c84d240070042b8b0e34f89ae1f7
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\0c63c84d240070042b8b0e34f89ae1f7.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 0c63c84d240070042b8b0e34f89ae1f7, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: f4ccb2938b58bc3469666ffe1c0220aa
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\f4ccb2938b58bc3469666ffe1c0220aa.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: f4ccb2938b58bc3469666ffe1c0220aa, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: d4ae59091fa42fe4bb5d252cd7a646ef
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\d4ae59091fa42fe4bb5d252cd7a646ef.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: d4ae59091fa42fe4bb5d252cd7a646ef, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: d30e2536447d5494086385bd4a9b3c70
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\d30e2536447d5494086385bd4a9b3c70.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: d30e2536447d5494086385bd4a9b3c70, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 07b9ec73d7e83fb459074e2bcdee8347
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\07b9ec73d7e83fb459074e2bcdee8347.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 07b9ec73d7e83fb459074e2bcdee8347, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 442fc75ed0169f6459df8689d4de2438
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\442fc75ed0169f6459df8689d4de2438.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 442fc75ed0169f6459df8689d4de2438, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: b54e59f66d6ec4f46af37e6488bcce07
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\b54e59f66d6ec4f46af37e6488bcce07.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: b54e59f66d6ec4f46af37e6488bcce07, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 8184aa92600a0ec4cbef8f1b061189d0
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\8184aa92600a0ec4cbef8f1b061189d0.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 8184aa92600a0ec4cbef8f1b061189d0, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 398bbb180596c2f43bbf55c12dd30883
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\398bbb180596c2f43bbf55c12dd30883.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 398bbb180596c2f43bbf55c12dd30883, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 8f07792f9197f0640b2462999d8462bf
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\8f07792f9197f0640b2462999d8462bf.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 8f07792f9197f0640b2462999d8462bf, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: e2b8d4f335ac48e47b98f2d7e22fd246
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e2b8d4f335ac48e47b98f2d7e22fd246.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: e2b8d4f335ac48e47b98f2d7e22fd246, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 9dff194c31827c146a4c602f2d15f09a
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\9dff194c31827c146a4c602f2d15f09a.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 9dff194c31827c146a4c602f2d15f09a, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: e32dd4650d4f1dd4a98294477d3604dd
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e32dd4650d4f1dd4a98294477d3604dd.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: e32dd4650d4f1dd4a98294477d3604dd, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 5db4506888b630e4584ea3838783fa43
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\5db4506888b630e4584ea3838783fa43.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 5db4506888b630e4584ea3838783fa43, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: e2bb16a64eae77d44a672ca7170a4549
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e2bb16a64eae77d44a672ca7170a4549.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: e2bb16a64eae77d44a672ca7170a4549, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: be566825609985444b83bfa0b23ed831
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\be566825609985444b83bfa0b23ed831.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: be566825609985444b83bfa0b23ed831, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 2a749fd57a0393945bb5cd74dc2aa2c8
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\2a749fd57a0393945bb5cd74dc2aa2c8.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 2a749fd57a0393945bb5cd74dc2aa2c8, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: a7fdd979e2f5da8448ab141ed3c219bc
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\a7fdd979e2f5da8448ab141ed3c219bc.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: a7fdd979e2f5da8448ab141ed3c219bc, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 7f13d0e9eb5ed89428510a03a899f16f
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\7f13d0e9eb5ed89428510a03a899f16f.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 7f13d0e9eb5ed89428510a03a899f16f, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 81e3b0d2b91a3654d870e758a9e576f8
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\81e3b0d2b91a3654d870e758a9e576f8.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 81e3b0d2b91a3654d870e758a9e576f8, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: f6cd81a9c7a450841b5ad2d86b5d70df
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\f6cd81a9c7a450841b5ad2d86b5d70df.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: f6cd81a9c7a450841b5ad2d86b5d70df, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: efc20979686e69f46a7af93996518830
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\efc20979686e69f46a7af93996518830.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: efc20979686e69f46a7af93996518830, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: bab4e28e0ad8a224b8195d1e4e65d0c1
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\bab4e28e0ad8a224b8195d1e4e65d0c1.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: bab4e28e0ad8a224b8195d1e4e65d0c1, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: b245e4a351cc21d4a81c85206ca43f04
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\b245e4a351cc21d4a81c85206ca43f04.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: b245e4a351cc21d4a81c85206ca43f04, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 983656717b986e345ad6c0f3b1123d54
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\983656717b986e345ad6c0f3b1123d54.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 983656717b986e345ad6c0f3b1123d54, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: fba3612ae04158a4fb63f7feb0730da1
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\fba3612ae04158a4fb63f7feb0730da1.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: fba3612ae04158a4fb63f7feb0730da1, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 4c8ca3c337e7d4c4c857470da0ff77cf
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\4c8ca3c337e7d4c4c857470da0ff77cf.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 4c8ca3c337e7d4c4c857470da0ff77cf, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 14b3cd7d6f4d1ae42b8d2b063448506d
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\14b3cd7d6f4d1ae42b8d2b063448506d.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 14b3cd7d6f4d1ae42b8d2b063448506d, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 38d0dcab13d645946a4401e29f2ab7fb
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\38d0dcab13d645946a4401e29f2ab7fb.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 38d0dcab13d645946a4401e29f2ab7fb, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: ce34e2b0552c105459981c1ba7ac81b2
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\ce34e2b0552c105459981c1ba7ac81b2.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: ce34e2b0552c105459981c1ba7ac81b2, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: df5bee3f405d62749ac9eb0bfb734f58
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\df5bee3f405d62749ac9eb0bfb734f58.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: df5bee3f405d62749ac9eb0bfb734f58, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 3f5c746ffa5ad2c4ba6cedcd49730b97
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\3f5c746ffa5ad2c4ba6cedcd49730b97.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 3f5c746ffa5ad2c4ba6cedcd49730b97, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 0804a19bcb1e78f499f53baafbd7b5d6
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\0804a19bcb1e78f499f53baafbd7b5d6.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 0804a19bcb1e78f499f53baafbd7b5d6, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: e3c1c1787529ae94a9937906a3e9d0a0
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e3c1c1787529ae94a9937906a3e9d0a0.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: e3c1c1787529ae94a9937906a3e9d0a0, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: dceb8779cabdcd0478db065d68923707
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\dceb8779cabdcd0478db065d68923707.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: dceb8779cabdcd0478db065d68923707, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: d23244deb8c948c4abd37adb33a87b04
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\d23244deb8c948c4abd37adb33a87b04.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: d23244deb8c948c4abd37adb33a87b04, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 670dda78699f0c5418d5f05d948aeddc
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\670dda78699f0c5418d5f05d948aeddc.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 670dda78699f0c5418d5f05d948aeddc, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 2cb49f1559e5818468a4ccc67f1d0d3a
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\2cb49f1559e5818468a4ccc67f1d0d3a.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 2cb49f1559e5818468a4ccc67f1d0d3a, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 0aea22e108bcddc409543cf224656877
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\0aea22e108bcddc409543cf224656877.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 0aea22e108bcddc409543cf224656877, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: cf3f4b135cc8eca419336dc6bb41e32b
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\cf3f4b135cc8eca419336dc6bb41e32b.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: cf3f4b135cc8eca419336dc6bb41e32b, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: a4303df12568131499444cf119acf95a
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\a4303df12568131499444cf119acf95a.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: a4303df12568131499444cf119acf95a, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: b1c9ffd3102f4734986a809083941020
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\b1c9ffd3102f4734986a809083941020.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: b1c9ffd3102f4734986a809083941020, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 72a31149b3b0b724fa8c85cff00ca902
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\72a31149b3b0b724fa8c85cff00ca902.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 72a31149b3b0b724fa8c85cff00ca902, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 4b350372f9790b949b555fe1d2e9fe1e
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\4b350372f9790b949b555fe1d2e9fe1e.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 4b350372f9790b949b555fe1d2e9fe1e, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: e3546deb8e327cd418c3b26f9e11994d
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e3546deb8e327cd418c3b26f9e11994d.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: e3546deb8e327cd418c3b26f9e11994d, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 024d1568a6fad5a438b68a2210885ecb
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\024d1568a6fad5a438b68a2210885ecb.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 024d1568a6fad5a438b68a2210885ecb, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 502b79d94060e3844a4fcaf94d3dbe66
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\502b79d94060e3844a4fcaf94d3dbe66.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 502b79d94060e3844a4fcaf94d3dbe66, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 419a80b67f26e1d48b373a99a2905ea7
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\419a80b67f26e1d48b373a99a2905ea7.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 419a80b67f26e1d48b373a99a2905ea7, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: c176ffca07efab8479467ea07509b00d
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\c176ffca07efab8479467ea07509b00d.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: c176ffca07efab8479467ea07509b00d, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 257f43b2dc3d1294d980e25a70b75d95
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\257f43b2dc3d1294d980e25a70b75d95.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 257f43b2dc3d1294d980e25a70b75d95, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: bd37e03a22ef75a4db480bce3d8c5dbd
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\bd37e03a22ef75a4db480bce3d8c5dbd.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: bd37e03a22ef75a4db480bce3d8c5dbd, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 105c25ead32a7684e9e5c94fa64c06e3
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\105c25ead32a7684e9e5c94fa64c06e3.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 105c25ead32a7684e9e5c94fa64c06e3, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 88f553c94f5c24348aa95277ebb50ff6
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\88f553c94f5c24348aa95277ebb50ff6.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 88f553c94f5c24348aa95277ebb50ff6, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: 3b5ffddce2053264f92115bcb30b9441
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\3b5ffddce2053264f92115bcb30b9441.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 3b5ffddce2053264f92115bcb30b9441, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 1919b14cb5c49e742ae4bfba77391306
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\1919b14cb5c49e742ae4bfba77391306.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 1919b14cb5c49e742ae4bfba77391306, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 814b00a3d40efd7448e221ec4cc4bdb6
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\814b00a3d40efd7448e221ec4cc4bdb6.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 814b00a3d40efd7448e221ec4cc4bdb6, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: a8ff7093402d6264aae5f4611d077687
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\a8ff7093402d6264aae5f4611d077687.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: a8ff7093402d6264aae5f4611d077687, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: d939632fdad520540a85d56f6ef9a544
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\d939632fdad520540a85d56f6ef9a544.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: d939632fdad520540a85d56f6ef9a544, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 028971044b5664f4ca8d5b25a3c521a4
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\028971044b5664f4ca8d5b25a3c521a4.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 028971044b5664f4ca8d5b25a3c521a4, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: afaa2eea25b01e74abc76edb7752a89b
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\afaa2eea25b01e74abc76edb7752a89b.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: afaa2eea25b01e74abc76edb7752a89b, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: a60e94369dfe5ed428c290c5b3e7ed17
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\a60e94369dfe5ed428c290c5b3e7ed17.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: a60e94369dfe5ed428c290c5b3e7ed17, type: 3}
+    - sceneHash: 1237873201
+      cellDataAsset:
+        m_AssetGUID: 52b38963478cce14aaa72a8fbb335b47
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\52b38963478cce14aaa72a8fbb335b47.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 52b38963478cce14aaa72a8fbb335b47, type: 3}
+      cellOptionalDataAsset:
+        m_AssetGUID: e848994a3bfe3124f9c1bcd691f23401
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e848994a3bfe3124f9c1bcd691f23401.bytes
+        m_ElementSize: 131072
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 131072
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 524288
+            elementCount: 2
+          - offset: 786432
+            elementCount: 1
+          - offset: 917504
+            elementCount: 1
+          - offset: 1048576
+            elementCount: 2
+          - offset: 1310720
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: e848994a3bfe3124f9c1bcd691f23401, type: 3}
+      cellProbeOcclusionDataAsset:
+        m_AssetGUID: 999f9511e61522546a215a5460f0edbf
+        m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\999f9511e61522546a215a5460f0edbf.bytes
+        m_ElementSize: 32768
+        m_StreamableCellDescs:
+          m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+          m_Values:
+          - offset: 0
+            elementCount: 1
+          - offset: 32768
+            elementCount: 1
+          - offset: 65536
+            elementCount: 2
+          - offset: 131072
+            elementCount: 2
+          - offset: 196608
+            elementCount: 1
+          - offset: 229376
+            elementCount: 1
+          - offset: 262144
+            elementCount: 2
+          - offset: 327680
+            elementCount: 2
+        m_Asset: {fileID: 4900000, guid: 999f9511e61522546a215a5460f0edbf, type: 3}
+  cellBricksDataAsset:
+    m_AssetGUID: e9c6cbac40ef00c4fbda47adf6ceef6b
+    m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\e9c6cbac40ef00c4fbda47adf6ceef6b.bytes
+    m_ElementSize: 16
+    m_StreamableCellDescs:
+      m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+      m_Values:
+      - offset: 0
+        elementCount: 57
+      - offset: 912
+        elementCount: 72
+      - offset: 2064
+        elementCount: 242
+      - offset: 5936
+        elementCount: 239
+      - offset: 9760
+        elementCount: 5
+      - offset: 9840
+        elementCount: 33
+      - offset: 10368
+        elementCount: 137
+      - offset: 12560
+        elementCount: 137
+    m_Asset: {fileID: 4900000, guid: e9c6cbac40ef00c4fbda47adf6ceef6b, type: 3}
+  cellSupportDataAsset:
+    m_AssetGUID: 668816a12cf673f4ab1cf2068a0d035d
+    m_StreamableAssetPath: APVStreamingAssets\d588ad25f80ffe6479ebf1fcb14b065f\668816a12cf673f4ab1cf2068a0d035d.bytes
+    m_ElementSize: 262144
+    m_StreamableCellDescs:
+      m_Keys: 0000000009000000030000000c000000010000000a000000040000000d000000
+      m_Values:
+      - offset: 0
+        elementCount: 1
+      - offset: 262144
+        elementCount: 1
+      - offset: 524288
+        elementCount: 2
+      - offset: 1048576
+        elementCount: 2
+      - offset: 1572864
+        elementCount: 1
+      - offset: 1835008
+        elementCount: 1
+      - offset: 2097152
+        elementCount: 2
+      - offset: 2621440
+        elementCount: 2
+    m_Asset: {fileID: 4900000, guid: 668816a12cf673f4ab1cf2068a0d035d, type: 3}
+  chunkSizeInBricks: 128
+  maxCellPosition: {x: 1, y: 1, z: 1}
+  minCellPosition: {x: -1, y: -1, z: -1}
+  globalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 81, y: 81, z: 81}
+  bakedSimplificationLevels: 3
+  bakedMinDistanceBetweenProbes: 1
+  bakedProbeOcclusion: 1
+  bakedSkyOcclusionValue: 0
+  bakedSkyShadingDirectionValue: 0
+  bakedProbeOffset: {x: 0, y: 0, z: 0}
+  bakedMaskCount: 1
+  bakedLayerMasks:
+    x: 4294967295
+    y: 0
+    z: 0
+    w: 0
+  maxSHChunkCount: 2
+  L0ChunkSize: 65536
+  L1ChunkSize: 32768
+  L2TextureChunkSize: 32768
+  ProbeOcclusionChunkSize: 32768
+  sharedValidityMaskChunkSize: 8192
+  sharedSkyOcclusionL0L1ChunkSize: 0
+  sharedSkyShadingDirectionIndicesChunkSize: 0
+  sharedDataChunkSize: 8192
+  supportPositionChunkSize: 98304
+  supportValidityChunkSize: 32768
+  supportTouchupChunkSize: 32768
+  supportLayerMaskChunkSize: 0
+  supportOffsetsChunkSize: 98304
+  supportDataChunkSize: 262144
+  lightingScenario: 11-00
+  version: 2
+  freezePlacement: 0
+  probeOffset: {x: 0, y: 0, z: 0}
+  simplificationLevels: 3
+  minDistanceBetweenProbes: 1
+  renderersLayerMask:
+    serializedVersion: 2
+    m_Bits: 2007
+  minRendererVolumeSize: 0.1
+  skyOcclusion: 0
+  skyOcclusionBakingSamples: 2048
+  skyOcclusionBakingBounces: 2
+  skyOcclusionAverageAlbedo: 0.6
+  skyOcclusionBackFaceCulling: 0
+  skyOcclusionShadingDirection: 0
+  useRenderingLayers: 0
+  renderingLayerMasks: []

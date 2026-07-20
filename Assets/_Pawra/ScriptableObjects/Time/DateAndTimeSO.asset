@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DateAndTimeSO
   m_EditorClassIdentifier: Assembly-CSharp::DateAndTimeSO
   currentTime:
-    hour: 11
-    minute: 17
+    hour: 9
+    minute: 5
   currentDate:
-    day: 23
+    day: 8
     year: 0

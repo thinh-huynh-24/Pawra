@@ -10,13 +10,10 @@ public interface IStackableItemData
     int MaxStackSize { get; }
 }
 
-public interface IConsumeItemData
+public interface ISeedItemData
 {
-    void Consume();
-}
-public interface IEquipableItemData
-{
-    void Equip();
+    CropDataSO CropData { get; }
+    //int GrowthDuration { get; }
 }
 
 public class BaseItemDataSO : BaseDataSO

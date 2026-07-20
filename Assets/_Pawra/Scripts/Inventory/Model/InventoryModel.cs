@@ -172,4 +172,20 @@ public class InventoryModel
         }
         return null;
     }
+
+    public bool HasItem(BaseItemDataSO itemDataToCheck)
+    {
+        for (int x = 0; x < GridWidth; x++)
+        {
+            for (int y = 0; y < GridHeight; y++)
+            {
+                InventorySlot slot = GridArray.GetValue(x, y);
+                if (slot != null && slot.itemData == itemDataToCheck && slot.quantity > 0)
+                {
+                    return true; // Vẫn còn ít nhất 1 cái trong Balo!
+                }
+            }
+        }
+        return false; // Đã hết sạch nhẵn!
+    }
 }

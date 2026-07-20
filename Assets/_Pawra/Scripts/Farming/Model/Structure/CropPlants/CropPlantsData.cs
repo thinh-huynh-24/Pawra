@@ -1,0 +1,72 @@
+using UnityEngine;
+
+public enum CropPlantsState
+{
+    Seeded,         // Đã gieo hạt
+    Growing,        // Đang lớn
+    ReadyToHarvest, // Có thể thu hoạch
+    Dead            // Cây chết khô
+}
+
+public class CropPlantsData
+{
+    public CropPlotData ParentCropPlot { get; private set; }
+    public CropDataSO PlantedCrop { get; private set; }
+    public CropPlantsState CurrentState { get; private set; }
+    public int GrowthProgress { get; private set; } // Giá trị từ 0 đến 100, đại diện cho phần trăm tiến trình phát triển của cây
+    public int GrowthDuration => PlantedCrop != null ? PlantedCrop.growthDuration : 0; // Thời gian cần để cây lớn lên (giây)
+    //public int WaterLevel { get; private set; } // Mức nước từ 0 đến 100
+
+    public event System.Action<CropPlantsState> OnCropPlantsStateChanged;
+    public CropPlantsData(Vector2Int position, CropDataSO cropDataSO, CropPlotData parentGridArea)
+    {
+        this.PlantedCrop = cropDataSO;
+        this.GrowthProgress = 0;
+        this.ParentCropPlot = parentGridArea;
+        CropPlantsStateChanged(CropPlantsState.Seeded);
+    }
+
+
+
+    public void UpdateGrowth(int time)
+    {
+        if (ParentCropPlot.WaterLevel <= 0)
+        {
+            return;
+        }
+
+        if (CurrentState == CropPlantsState.Seeded || CurrentState == CropPlantsState.Growing)
+        {
+            GrowthProgress += time;
+
+            if (GrowthProgress >= 100 && CurrentState != CropPlantsState.ReadyToHarvest)
+            {
+                GrowthProgress = 100;
+                CropPlantsStateChanged(CropPlantsState.ReadyToHarvest);
+
+            }
+            else if (GrowthProgress >= 30 && CurrentState == CropPlantsState.Seeded)
+            {
+                CropPlantsStateChanged(CropPlantsState.Growing);
+            }
+        }
+    }
+
+    public void CropPlantsStateChanged(CropPlantsState newState)
+    {
+        if (CurrentState != newState)
+        {
+            CurrentState = newState;
+            OnCropPlantsStateChanged?.Invoke(CurrentState);
+        }
+    }
+
+    public void HarvestCrop()
+    {
+        if (CurrentState == CropPlantsState.ReadyToHarvest)
+        {
+            CropPlantsStateChanged(CropPlantsState.Dead);
+        }
+    }
+
+}

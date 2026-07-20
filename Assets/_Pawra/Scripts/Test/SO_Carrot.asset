@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a524fc3ad31d6458d8b08b50efacdb, type: 3}
+  m_Name: SO_Carrot
+  m_EditorClassIdentifier: Assembly-CSharp::CropDataSO
+  dataKey: SO_Carrot
+  growthDuration: 20
+  harvestedItem: {fileID: 11400000, guid: 6490a917d3f8cfa4e8d57e2ed37c91dd, type: 2}
+  seedPrefab: {fileID: 1384411762073525699, guid: 60071847b1c1dc543953d179c42a9e2e, type: 3}
+  cropPrefab: {fileID: 3973199974701131431, guid: ef517e97cd150c54485aaa6888700ff0, type: 3}
+  harvestPrefab: {fileID: 9098015380996039653, guid: 856ee1beae245104d8e81dc1858eecdf, type: 3}
+  deadPrefab: {fileID: 4537950221306914630, guid: 2907502805d7fc642b85a4cedd2ede59, type: 3}

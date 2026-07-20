@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public class InventoryController : MonoBehaviour
+// Thêm IItemContainer vào đây!
+public class InventoryController : MonoBehaviour, IItemContainer
 {
     [Header("Settings")]
     [SerializeField] private int gridWidth = 5;
@@ -10,254 +11,169 @@ public class InventoryController : MonoBehaviour
     [Header("References")]
     [SerializeField] private InventoryView view;
     [SerializeField] private InputReader inputReader;
-    [SerializeField] private BaseItemDataSO testItemData;
+    [SerializeField] private BaseItemDataSO testItemData; // Để test đẻ đồ
 
     [Header("Event Channels")]
     [SerializeField] private InventorySlotParameterEventChannelSO onItemAddedEventChannel;
     [SerializeField] private InventorySlotParameterEventChannelSO onItemRemovedEventChannel;
 
     private InventoryModel model;
-    private Vector2 currentMousePosition;
-
-    // Các trạng thái khi Drag
-    private bool isDragging = false;
-    private bool isPartialDrop = false; // Flag rải đồ
-    private BaseItemDataSO draggedItemData;
-    private Vector2Int originalPosition;
-    private int originalRotation; // Đã đổi thành int
-    private int currentRotation;  // Đã đổi thành int
-    private int originalQuantity;
+    private Vector2 currentMouseGridPosition;
 
     private void Awake()
     {
         model = new InventoryModel(gridWidth, gridHeight, cellSize, onItemAddedEventChannel, onItemRemovedEventChannel);
 
+        // Đăng ký mình là một túi đồ có thể kéo thả
+        DragDropManager dragManager = FindObjectOfType<DragDropManager>();
+        if (dragManager != null)
+            dragManager.RegisterContainer(this);
+
         if (onItemAddedEventChannel != null)
             onItemAddedEventChannel.RegisterListener(OnModelItemAdded);
-
         if (onItemRemovedEventChannel != null)
             onItemRemovedEventChannel.RegisterListener(OnModelItemRemoved);
-
         if (inputReader != null)
         {
             inputReader.InventoryUINavigateEvent += HandleMouseMove;
-            inputReader.InventoryLeftClickEvent += HandleLeftClick;
-            inputReader.InventoryRightClickEvent += HandleRightClick;
-            inputReader.IStartDraggItemEvent += HandleStartDrag;
-            inputReader.IEndDraggItemEvent += HandleEndDrag;
-            inputReader.IRotateItemEvent += HandleRotate;
+            //inputReader.InventoryRightClickEvent += HandleRightClick;
             inputReader.InventoryDebugEvent += SpawnTestItem;
-            inputReader.InventoryShiftEvent += HandleShift;
         }
     }
 
     private void OnDestroy()
     {
+        DragDropManager dragManager = FindObjectOfType<DragDropManager>();
+        if (dragManager != null)
+            dragManager.UnregisterContainer(this);
+
         if (onItemAddedEventChannel != null)
             onItemAddedEventChannel.UnregisterListener(OnModelItemAdded);
-
         if (onItemRemovedEventChannel != null)
             onItemRemovedEventChannel.UnregisterListener(OnModelItemRemoved);
-
         if (inputReader != null)
         {
             inputReader.InventoryUINavigateEvent -= HandleMouseMove;
-            inputReader.InventoryLeftClickEvent -= HandleLeftClick;
-            inputReader.InventoryRightClickEvent -= HandleRightClick;
-            inputReader.IStartDraggItemEvent -= HandleStartDrag;
-            inputReader.IEndDraggItemEvent -= HandleEndDrag;
-            inputReader.IRotateItemEvent -= HandleRotate;
+            //inputReader.InventoryRightClickEvent -= HandleRightClick;
             inputReader.InventoryDebugEvent -= SpawnTestItem;
-            inputReader.InventoryShiftEvent -= HandleShift;
         }
     }
 
     // ==========================================
-    // NHẬN SỰ KIỆN TỪ MODEL
+    // CÁC HÀM GIAO TIẾP VỚI DRAG DROP MANAGER (IItemContainer)
+    // ==========================================
+
+    public bool IsMouseOver(Vector2 mousePosition)
+    {
+        return view.IsMouseOver(mousePosition);
+    }
+
+    public bool TryPickupItem(Vector2 mousePosition, out BaseItemDataSO itemData, out int quantity, out int rotation, out object sourceContext)
+    {
+        itemData = null;
+        quantity = 0;
+        rotation = 0;
+        sourceContext = null;
+
+        Vector2Int gridPos = view.GetGridPosition(mousePosition);
+        if (!IsValidGridPosition(gridPos))
+            return false;
+
+        InventorySlot slot = model.GridArray.GetValue(gridPos.x, gridPos.y);
+        if (slot != null && slot.itemData != null)
+        {
+            itemData = slot.itemData;
+            quantity = slot.quantity;
+            rotation = slot.rotationIndex;
+
+            // Lưu tọa độ lưới gốc để lỡ rớt đồ thì trả về đúng chỗ này
+            sourceContext = slot.GridPosition;
+
+            // Nhấc lên = Xóa khỏi Model
+            model.RemoveItem(slot.GridPosition, quantity);
+            return true;
+        }
+        return false;
+    }
+
+    public bool TryDropItem(Vector2 mousePosition, BaseItemDataSO itemData, int quantity, int rotation)
+    {
+        Vector2Int gridPos = view.GetGridPosition(mousePosition);
+        if (!IsValidGridPosition(gridPos))
+            return false;
+
+        // Thử đặt xuống, Model sẽ tự quét chỗ trống và chống đè đồ
+        return model.PlaceItem(itemData, gridPos, rotation, quantity);
+    }
+
+    public void RevertItem(object sourceContext, BaseItemDataSO itemData, int quantity, int rotation)
+    {
+        // Manager báo rằng thả hụt, trả lại đồ về đúng chỗ cũ
+        if (sourceContext is Vector2Int originalGridPos)
+        {
+            model.PlaceItem(itemData, originalGridPos, rotation, quantity);
+        }
+    }
+
+    // ==========================================
+    // NHẬN SỰ KIỆN TỪ MODEL ĐỂ BÁO CHO VIEW
     // ==========================================
     private void OnModelItemAdded(InventorySlot newSlot)
     {
-        // Chú ý flag isPartialDrop
-        if (isDragging && !isPartialDrop)
-        {
-            if (view.HasVisual(newSlot))
-            {
-                view.DestroyDraggedVisual();
-                view.UpdateItemQuantity(newSlot);
-            }
-            else
-            {
-                view.EndDraggingVisual(newSlot, model.GridArray);
-            }
-            ResetDragState();
-        }
+        if (view.HasVisual(newSlot))
+            view.UpdateItemQuantity(newSlot);
         else
-        {
-            // Sinh từ code HOẶC là rải 1 đồ bằng Shift
-            if (view.HasVisual(newSlot))
-                view.UpdateItemQuantity(newSlot);
-            else
-                view.CreateItemVisual(newSlot, model.GridArray);
-        }
+            view.CreateItemVisual(newSlot, model.GridArray);
     }
 
     private void OnModelItemRemoved(InventorySlot removedSlot)
     {
-        if (isDragging && draggedItemData == removedSlot.itemData)
-        {
-            view.StartDraggingVisual(removedSlot);
-        }
+        if (removedSlot.quantity <= 0)
+            view.RemoveItemVisual(removedSlot);
         else
-        {
-            if (removedSlot.quantity <= 0)
-                view.RemoveItemVisual(removedSlot);
-            else
-                view.UpdateItemQuantity(removedSlot);
-        }
+            view.UpdateItemQuantity(removedSlot);
     }
 
     // ==========================================
-    // XỬ LÝ INPUT
+    // XỬ LÝ INPUT (Click dùng đồ)
     // ==========================================
-    private void HandleMouseMove(Vector2 mousePos)
+    // private void HandleRightClick(Vector2 mousePosition)
+    // {
+    //     Vector2Int gridPos = view.GetGridPosition(mousePosition);
+    //     if (!IsValidGridPosition(gridPos))
+    //         return;
+
+    //     InventorySlot slot = model.GridArray.GetValue(gridPos.x, gridPos.y);
+    //     if (slot != null && slot.itemData != null)
+    //     {
+    //         // lấy một nữa số lượng 
+    //         int useQuantity = Mathf.Max(1, slot.quantity / 2);
+    //         model.RemoveItem(slot.GridPosition, useQuantity);
+    //     }
+    // }
+
+    private void HandleMouseMove(Vector2 mousePosition)
     {
-        currentMousePosition = mousePos;
-        if (isDragging)
-            view.UpdateDraggingVisualPosition(currentMousePosition);
-    }
-
-    private void HandleStartDrag()
-    {
-        Vector2Int gridPosition = view.GetGridPosition(currentMousePosition);
-        if (!IsValidGridPosition(gridPosition))
-            return;
-
-        InventorySlot slot = model.GridArray.GetValue(gridPosition.x, gridPosition.y);
-        if (slot != null && slot.itemData != null)
-        {
-            isDragging = true;
-            draggedItemData = slot.itemData;
-            originalPosition = slot.GridPosition;
-            originalRotation = slot.rotationIndex;
-            currentRotation = originalRotation;
-            originalQuantity = slot.quantity;
-
-            model.RemoveItem(originalPosition, originalQuantity);
-        }
-    }
-
-    private void HandleShift()
-    {
-        if (isDragging && draggedItemData != null)
-        {
-            Vector2Int targetGridPosition = view.GetGridPosition(currentMousePosition);
-
-            isPartialDrop = true;
-            bool isPlaced = model.PlaceItem(draggedItemData, targetGridPosition, currentRotation, 1);
-            isPartialDrop = false;
-
-            if (isPlaced)
-            {
-                originalQuantity -= 1;
-
-                if (originalQuantity <= 0)
-                {
-                    ResetDragState();
-                    view.DestroyDraggedVisual();
-                }
-                else
-                {
-                    view.UpdateDraggedItemQuantity(originalQuantity);
-                }
-            }
-        }
-    }
-
-    private void HandleEndDrag()
-    {
-        if (!isDragging || draggedItemData == null)
-            return;
-        Vector2Int targetGridPosition = view.GetGridPosition(currentMousePosition);
-
-        if (!IsValidGridPosition(targetGridPosition))
-        {
-            ResetDragState();
-            view.DestroyDraggedVisual();
-            return;
-        }
-        else
-        {
-            // Ra lệnh đặt xuống (Model sẽ tự động thử xoay mọi chiều)
-            bool isPlaced = model.PlaceItem(draggedItemData, targetGridPosition, currentRotation, originalQuantity);
-
-            if (!isPlaced)
-            {
-                // Trả về chỗ cũ hoàn hảo
-                model.PlaceItem(draggedItemData, originalPosition, originalRotation, originalQuantity);
-            }
-        }
-
-
-    }
-
-    private void HandleRotate()
-    {
-        if (isDragging && draggedItemData != null)
-        {
-            // Cộng dồn góc lật theo vòng tròn: 0 -> 1 -> 2 -> 3 -> 0
-            currentRotation = (currentRotation + 1) % 4;
-            view.UpdateDraggingVisualRotation(currentRotation, draggedItemData);
-        }
-    }
-
-    private void HandleLeftClick()
-    {
-        Vector2Int gridPosition = view.GetGridPosition(currentMousePosition);
-        if (!IsValidGridPosition(gridPosition))
-            return;
-
-        InventorySlot slot = model.GridArray.GetValue(gridPosition.x, gridPosition.y);
-        if (slot != null && slot.itemData != null)
-            Debug.Log($"Clicked: {slot.itemData.name}, Quantity: {slot.quantity}");
-    }
-
-    private void HandleRightClick()
-    {
-        Vector2Int gridPosition = view.GetGridPosition(currentMousePosition);
-        if (!IsValidGridPosition(gridPosition))
-            return;
-
-        InventorySlot slot = model.GridArray.GetValue(gridPosition.x, gridPosition.y);
-        if (slot != null && slot.itemData != null)
-        {
-            Debug.Log($"Right-clicked: {slot.itemData.name}, Quantity: {slot.quantity}");
-
-            if (slot.itemData is IUsableItemData usableItem)
-            {
-                usableItem.Use();
-                model.RemoveItem(gridPosition, 1);
-            }
-        }
+        currentMouseGridPosition = mousePosition;
+        //Debug.Log($"[InventoryController] Chuột di chuyển đến {mousePosition}");
+        //Debug.Log($"[InventoryController] Kiểm tra tọa độ {view.GetGridPosition(currentMouseGridPosition)} trong lưới {gridWidth}x{gridHeight}");
     }
 
     private void SpawnTestItem()
     {
-        Vector2Int gridPosition = view.GetGridPosition(currentMousePosition);
-        if (IsValidGridPosition(gridPosition))
+        Vector2Int gridPos = view.GetGridPosition(currentMouseGridPosition);
+        //Debug.Log($"[InventoryController] Kiểm tra tọa độ {gridPos} trong lưới {gridWidth}x{gridHeight}");
+        if (IsValidGridPosition(gridPos))
         {
-            model.PlaceItem(testItemData, gridPosition, 0, 1);
+            model.PlaceItem(testItemData, gridPos, 0, 1);
+            //Debug.Log($"[InventoryController] Spawn đồ test {testItemData.name} tại {gridPos}");
         }
+
     }
 
     private bool IsValidGridPosition(Vector2Int pos)
     {
-        return pos.x >= 0 && pos.x < gridWidth && pos.y >= 0 && pos.y < gridHeight;
-    }
 
-    private void ResetDragState()
-    {
-        isDragging = false;
-        draggedItemData = null;
-        originalQuantity = 0;
+        return pos.x >= 0 && pos.x < gridWidth && pos.y >= 0 && pos.y < gridHeight;
     }
 }

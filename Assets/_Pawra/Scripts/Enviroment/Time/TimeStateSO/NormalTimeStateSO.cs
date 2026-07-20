@@ -16,13 +16,13 @@ public class NormalTimeState : BaseActiveTimeStateSO
         {
             timeManager.SetIsFastForward(true);
 
-            if (timeManager.TimeAndDate.Hour + 5 >= 24)
+            if (timeManager.TimeAndDate.Hour + 1 >= 24)
             {
-                timeManager.TargetTimeFastForward = (timeManager.TimeAndDate.Hour + 5) % 24;
+                timeManager.TargetTimeFastForward = (timeManager.TimeAndDate.Hour + 1) % 24;
             }
             else
             {
-                timeManager.TargetTimeFastForward = timeManager.TimeAndDate.Hour + 5;
+                timeManager.TargetTimeFastForward = timeManager.TimeAndDate.Hour + 1;
             }
         }
 

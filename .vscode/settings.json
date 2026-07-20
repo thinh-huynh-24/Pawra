@@ -1,46 +1,51 @@
 {
-    "files.associations": {
-        "*.shader": "hlsl",
-        "*.compute": "hlsl",
-        "*.cginc": "hlsl",
-        "*.hlsl": "hlsl",
-        "*.asmdef": "json",
-        "*.asmref": "json",
-        "*.inputactions": "json"
-    },
-    "files.exclude": {
-        "**/.git": true,
-        "**/.DS_Store": true,
-        "**/Library": true,
-        "**/Temp": true,
-        "**/Logs": true,
-        "**/UserSettings": true,
-        "**/obj": true,
-        "**/*.meta": false
-    },
-    "search.exclude": {
-        "**/Library": true,
-        "**/Temp": true,
-        "**/Logs": true,
-        "**/Packages": true,
-        "**/*.asset": true,
-        "**/*.unity": true,
-        "**/*.prefab": true
-    },
-    "csharp.maxProjectFileCountForDiagnosticAnalysis": 10000,
-    "omnisharp.enableRoslynAnalyzers": true,
-    "omnisharp.enableDecompilationSupport": true,
-    "editor.formatOnSave": true,
-    "editor.formatOnType": true,
-    "editor.tabSize": 4,
-    "editor.insertSpaces": true,
-    "editor.rulers": [
-        120
-    ],
-    "[meta]": {
-        "editor.formatOnSave": false
-    },
-    "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
-    "dotnet.codeLens.enableReferencesCodeLens": true,
-    "dotnet.defaultSolution": "Pawra.slnx"
+  "files.associations": {
+    "*.shader": "hlsl",
+    "*.compute": "hlsl",
+    "*.cginc": "hlsl",
+    "*.hlsl": "hlsl",
+    "*.asmdef": "json",
+    "*.asmref": "json",
+    "*.inputactions": "json"
+  },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.git": true,
+    "**/*.meta": true,
+    "**/Library": true,
+    "**/Logs": true,
+    "**/obj": true,
+    "**/Temp": true,
+    "**/UserSettings": true
+  },
+  "search.exclude": {
+    "**/Library": true,
+    "**/Temp": true,
+    "**/Logs": true,
+    "**/Packages": true,
+    "**/*.asset": true,
+    "**/*.unity": true,
+    "**/*.prefab": true
+  },
+  "csharp.maxProjectFileCountForDiagnosticAnalysis": 10000,
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.enableDecompilationSupport": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnType": true,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.rulers": [120],
+  "[meta]": {
+    "editor.formatOnSave": false
+  },
+  "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+  "dotnet.codeLens.enableReferencesCodeLens": true,
+  "dotnet.defaultSolution": "Pawra.slnx",
+  "tailwindCSS.files.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.hg/**",
+    "**/.svn/**",
+    "**/*.meta"
+  ]
 }
