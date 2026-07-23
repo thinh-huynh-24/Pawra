@@ -123,11 +123,11 @@ public class CropPlotView : StructureView, IInteractable
         }
     }
 
-    public void OnInteract(PlayerInteraction playerInteraction)
+    public void OnInteract(InteractComponent InteractComponent)
     {
         if (Data is CropPlotData cropData)
         {
-            cropData.OnInteract(playerInteraction);
+            cropData.OnInteract(InteractComponent);
         }
     }
 }

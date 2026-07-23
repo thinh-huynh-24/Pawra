@@ -15,6 +15,6 @@ MonoBehaviour:
   dataKey: CropPlot
   structureName: CropPlot
   structureDescription: 
-  structurePrefab: {fileID: 9171807044761857337, guid: eaad755a1de7e6f41880b5dd0454ac1c, type: 3}
+  structurePrefab: {fileID: 273741651652380787, guid: e97c4a50dbbcb474da9845500f8ff072, type: 3}
   width: 1
   height: 1

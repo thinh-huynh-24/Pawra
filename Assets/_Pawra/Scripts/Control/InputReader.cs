@@ -38,6 +38,7 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
     public event Action IRotateItemEvent;
     public event Action InventoryShiftEvent;
     public event Action<int> InventorySetQuickSlotEvent;
+    public event Action InventoryCancel;
 
     private PlayerInputActions _inputActions;
 
@@ -53,8 +54,6 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
             _inputActions.Inventory.SetCallbacks(this);
             _inputActions.Global.SetCallbacks(this);
         }
-        EnablePlayerInput();
-        _inputActions.Global.Enable();
     }
 
     private void OnDisable()
@@ -128,6 +127,17 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+    }
+
+    public void EnableGlobalInput()
+    {
+        if (_inputActions == null)
+        {
+            return;
+        }
+
+        _inputActions.Global.Enable(); // Bật bộ phím điều khiển Global
+        //Debug.Log("Đã chuyển sang chế độ: ĐIỀU KHIỂN GLOBAL");
     }
 
     public void DisableAllInput()
@@ -353,6 +363,10 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
         }
     }
 
-
+    public void OnInventoryCancel(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            InventoryCancel?.Invoke();
+    }
 
 }

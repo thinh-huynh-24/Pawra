@@ -83,6 +83,6 @@ public class CropTimeManager : MonoBehaviour
             }
         }
 
-        Debug.Log($"[CropManager] Đã xử lý thời gian cho {activeCrops.Count} cây trồng!");
+        //Debug.Log($"[CropManager] Đã xử lý thời gian cho {activeCrops.Count} cây trồng!");
     }
 }

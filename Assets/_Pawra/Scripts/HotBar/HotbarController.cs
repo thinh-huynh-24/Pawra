@@ -7,8 +7,9 @@ public class HotbarController : MonoBehaviour, IItemContainer
     [SerializeField] private InputReader inputReader;
 
     [Header("Broadcasting Events")]
-    [SerializeField] private ItemParameterEventChannelSO onItemUsedEvent;
-    //[SerializeField] private ToolParameterEventChannelSO onToolEquippedEvent;
+    [SerializeField] private HotbarSlotParameterEventChannelSO onToolEquippedEvent;
+
+    [SerializeField] private IntParameterEventChannelSO onItemUsedEvent;
 
     private HotbarModel model;
     public HotbarModel Model => model;
@@ -23,12 +24,17 @@ public class HotbarController : MonoBehaviour, IItemContainer
         DragDropManager dragManager = FindObjectOfType<DragDropManager>();
         if (dragManager != null)
             dragManager.RegisterContainer(this);
+
+
     }
 
     private void OnEnable()
     {
         if (inputReader != null)
             inputReader.QuickSlotEvent += HandleHotkeyPressed;
+
+        if (onItemUsedEvent != null)
+            onItemUsedEvent.RegisterListener(OnUseItem);
     }
 
     private void OnDisable()
@@ -39,6 +45,9 @@ public class HotbarController : MonoBehaviour, IItemContainer
         DragDropManager dragManager = FindObjectOfType<DragDropManager>();
         if (dragManager != null)
             dragManager.UnregisterContainer(this);
+
+        if (onItemUsedEvent != null)
+            onItemUsedEvent.UnregisterListener(OnUseItem);
     }
 
     private void HandleHotkeyPressed(int slotIndex)
@@ -47,7 +56,12 @@ public class HotbarController : MonoBehaviour, IItemContainer
         BaseItemDataSO currentItem = model.GetActiveItem();
 
         //onItemUsedEvent?.RaiseEvent(currentItem);
-        //onToolEquippedEvent?.RaiseEvent(FarmTool.None);
+        onToolEquippedEvent?.RaiseEvent(new HotbarSlot(currentItem, model.GetCurrentQuantity()));
+    }
+
+    private void OnUseItem(int quantity)
+    {
+        RemoveActiveItem(quantity);
     }
 
     // ==========================================

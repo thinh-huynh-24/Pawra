@@ -31,11 +31,6 @@ public abstract class BaseStateManager : MonoBehaviour
     {
         if (currentState != null)
         {
-            // 1. Nếu là ActiveState thì chạy FixedUpdate
-            if (currentState is ActiveStateSO activeState)
-            {
-                activeState.FixedUpdateState(this);
-            }
             if (currentState is ActiveEventStateSO activeEventState)
             {
                 activeEventState.FixedUpdateState(this);

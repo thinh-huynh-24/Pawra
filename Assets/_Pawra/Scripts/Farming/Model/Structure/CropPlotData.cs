@@ -83,17 +83,17 @@ public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, I
     }
 
     // 3. KHI TƯƠNG TÁC
-    public void OnInteract(PlayerInteraction playerInteraction)
+    public void OnInteract(InteractComponent InteractComponent)
     {
         //Debug.Log($"[CropPlotData] Player tương tác với ô đất tại {GridPosition}, trạng thái hiện tại: {CurrentState}");
-        BaseItemDataSO itemData = playerInteraction.HotbarController.GetCurrentItem();
-        int quantity = playerInteraction.HotbarController.GetCurrentQuantity();
+        BaseItemDataSO itemData = InteractComponent.CurrentEquippedItem?.itemData;
+        int quantity = InteractComponent.CurrentEquippedItem?.quantity ?? 0;
 
         if (PlantedCrop != null && PlantedCrop.CurrentState == CropPlantsState.ReadyToHarvest)
         {
             Debug.Log($"Thu hoạch thành công {PlantedCrop.PlantedCrop.name}!");
             // OnLootDropped?.Invoke(PlantedCrop.PlantedCrop.harvestedItem, 1); // Giả sử mỗi lần thu hoạch được 1 sản phẩm
-            LootController.Instance.DropItemAtPosition(playerInteraction.transform.position, PlantedCrop.PlantedCrop.harvestedItem, 1);
+            LootController.Instance.DropItemAtPosition(InteractComponent.transform.position, PlantedCrop.PlantedCrop.harvestedItem, 1);
 
             // Xóa cây, trở về đất đã xới
             PlantedCrop.HarvestCrop();
@@ -107,7 +107,7 @@ public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, I
                 //Debug.Log($"Đang gieo hạt giống {itemData.name} tại ô đất {GridPosition}");
                 if (TryReceiveItem(itemData))
                 {
-                    playerInteraction.HotbarController.RemoveActiveItem(1); // Trừ 1 hạt giống khỏi Balo
+                    InteractComponent.OnUseItem(1); // Trừ 1 hạt giống khỏi Balo
                 }
             }
 

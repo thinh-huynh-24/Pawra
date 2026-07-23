@@ -440,7 +440,7 @@
                     "name": "Cancel",
                     "type": "Button",
                     "id": "15cef263-9014-4fd5-94d9-4e4a6234a6ef",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -944,6 +944,15 @@
                     "initialStateCheck": true
                 },
                 {
+                    "name": "InventoryCancel",
+                    "type": "Button",
+                    "id": "727fb0bc-811c-405e-9201-3a9b0f0446b4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "InventorySetQuickSlot",
                     "type": "Value",
                     "id": "19dc02c1-8d6a-471b-a994-cfaed2028676",
@@ -1038,6 +1047,17 @@
                     "processors": "",
                     "groups": "Touch",
                     "action": "InventoryPoint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "05ff6061-8022-42b0-92ae-0c4685328702",
+                    "path": "*/{Cancel}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse;Gamepad;Touch;Joystick;XR",
+                    "action": "InventoryCancel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

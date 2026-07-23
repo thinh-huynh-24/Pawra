@@ -6,8 +6,4 @@ public abstract class ActiveStateSO : StaticStateSO
 {
     // Phương thức UpdateState được gọi mỗi khung hình khi state này đang hoạt động
     public abstract void UpdateState(BaseStateManager stateManager);
-    public virtual void FixedUpdateState(BaseStateManager stateManager)
-    {
-        // Implementation for fixed update logic
-    }
 }

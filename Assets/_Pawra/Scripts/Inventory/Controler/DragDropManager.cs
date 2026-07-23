@@ -189,9 +189,17 @@ public class DragDropManager : MonoBehaviour
 
             if (lootContainer != null)
             {
-                // Ép LootController vứt món đồ này ra đất
-                lootContainer.TryDropItem(mousePos, draggedItem, draggedQuantity, draggedRotation);
-                Debug.Log($"[DragManager] Ném đồ ra ngoài đất!");
+                // Cố gắng vứt đồ ra đất. Nếu vứt thất bại (do thiếu Prefab hoặc Player Radar), thì nhét lại vào túi!
+                bool success = lootContainer.TryDropItem(mousePos, draggedItem, draggedQuantity, draggedRotation);
+                if (success)
+                {
+                    Debug.Log($"[DragManager] Ném đồ ra ngoài đất!");
+                }
+                else
+                {
+                    Debug.LogWarning("[DragManager] Không thể ném đồ ra đất (có thể do chưa kéo Prefab trong LootController). Trả đồ lại vào túi!");
+                    sourceContainer.RevertItem(sourceContext, draggedItem, draggedQuantity, draggedRotation);
+                }
             }
             else
             {

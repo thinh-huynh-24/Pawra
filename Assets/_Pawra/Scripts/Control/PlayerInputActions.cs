@@ -526,7 +526,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
                     ""id"": ""15cef263-9014-4fd5-94d9-4e4a6234a6ef"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
@@ -1030,6 +1030,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
+                    ""name"": ""InventoryCancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""727fb0bc-811c-405e-9201-3a9b0f0446b4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""InventorySetQuickSlot"",
                     ""type"": ""Value"",
                     ""id"": ""19dc02c1-8d6a-471b-a994-cfaed2028676"",
@@ -1124,6 +1133,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Touch"",
                     ""action"": ""InventoryPoint"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""05ff6061-8022-42b0-92ae-0c4685328702"",
+                    ""path"": ""*/{Cancel}"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse;Gamepad;Touch;Joystick;XR"",
+                    ""action"": ""InventoryCancel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1355,6 +1375,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         // Inventory
         m_Inventory = asset.FindActionMap("Inventory", throwIfNotFound: true);
         m_Inventory_InventoryPoint = m_Inventory.FindAction("InventoryPoint", throwIfNotFound: true);
+        m_Inventory_InventoryCancel = m_Inventory.FindAction("InventoryCancel", throwIfNotFound: true);
         m_Inventory_InventorySetQuickSlot = m_Inventory.FindAction("InventorySetQuickSlot", throwIfNotFound: true);
         m_Inventory_InventoryLeftClick = m_Inventory.FindAction("InventoryLeftClick", throwIfNotFound: true);
         m_Inventory_Debug = m_Inventory.FindAction("Debug", throwIfNotFound: true);
@@ -1806,6 +1827,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Inventory;
     private List<IInventoryActions> m_InventoryActionsCallbackInterfaces = new List<IInventoryActions>();
     private readonly InputAction m_Inventory_InventoryPoint;
+    private readonly InputAction m_Inventory_InventoryCancel;
     private readonly InputAction m_Inventory_InventorySetQuickSlot;
     private readonly InputAction m_Inventory_InventoryLeftClick;
     private readonly InputAction m_Inventory_Debug;
@@ -1828,6 +1850,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Inventory/InventoryPoint".
         /// </summary>
         public InputAction @InventoryPoint => m_Wrapper.m_Inventory_InventoryPoint;
+        /// <summary>
+        /// Provides access to the underlying input action "Inventory/InventoryCancel".
+        /// </summary>
+        public InputAction @InventoryCancel => m_Wrapper.m_Inventory_InventoryCancel;
         /// <summary>
         /// Provides access to the underlying input action "Inventory/InventorySetQuickSlot".
         /// </summary>
@@ -1885,6 +1911,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @InventoryPoint.started += instance.OnInventoryPoint;
             @InventoryPoint.performed += instance.OnInventoryPoint;
             @InventoryPoint.canceled += instance.OnInventoryPoint;
+            @InventoryCancel.started += instance.OnInventoryCancel;
+            @InventoryCancel.performed += instance.OnInventoryCancel;
+            @InventoryCancel.canceled += instance.OnInventoryCancel;
             @InventorySetQuickSlot.started += instance.OnInventorySetQuickSlot;
             @InventorySetQuickSlot.performed += instance.OnInventorySetQuickSlot;
             @InventorySetQuickSlot.canceled += instance.OnInventorySetQuickSlot;
@@ -1920,6 +1949,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @InventoryPoint.started -= instance.OnInventoryPoint;
             @InventoryPoint.performed -= instance.OnInventoryPoint;
             @InventoryPoint.canceled -= instance.OnInventoryPoint;
+            @InventoryCancel.started -= instance.OnInventoryCancel;
+            @InventoryCancel.performed -= instance.OnInventoryCancel;
+            @InventoryCancel.canceled -= instance.OnInventoryCancel;
             @InventorySetQuickSlot.started -= instance.OnInventorySetQuickSlot;
             @InventorySetQuickSlot.performed -= instance.OnInventorySetQuickSlot;
             @InventorySetQuickSlot.canceled -= instance.OnInventorySetQuickSlot;
@@ -2284,6 +2316,13 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnInventoryPoint(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "InventoryCancel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventoryCancel(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "InventorySetQuickSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

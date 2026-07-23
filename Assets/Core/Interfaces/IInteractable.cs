@@ -3,5 +3,5 @@ using UnityEngine;
 public interface IInteractable
 {
     // Hàm này sẽ tự động được gọi khi người chơi đứng gần và bấm E
-    void OnInteract(PlayerInteraction playerInteraction);
+    void OnInteract(InteractComponent InteractComponent);
 }

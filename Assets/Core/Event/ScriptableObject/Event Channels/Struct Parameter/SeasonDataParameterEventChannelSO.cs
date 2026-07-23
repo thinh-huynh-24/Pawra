@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SeasonDataParameterEventChannelSO", menuName = "Events/Struct Parameter/SeasonDataParameterEventChannelSO")]
-public class SeasonDataParameterEventChannelSO : BaseSingleParameterEventChannelSO<SeasonData>
+[CreateAssetMenu(fileName = "SeasonConfigSOParameterEventChannelSO", menuName = "Events/Struct Parameter/SeasonConfigSOParameterEventChannelSO")]
+public class SeasonConfigSOParameterEventChannelSO : BaseSingleParameterEventChannelSO<SeasonConfigSO>
 {
 }

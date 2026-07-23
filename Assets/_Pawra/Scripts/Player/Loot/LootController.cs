@@ -11,8 +11,7 @@ public class LootController : MonoBehaviour, IItemContainer
 
     [Header("References")]
     [SerializeField] private InventoryView view;
-    [SerializeField] private LootDetector playerRadar; // Kéo Player (chứa LootDetector) vào đây
-    [SerializeField] private GameObject genericDropPrefab; // Prefab 3D cục đồ rớt ra đất
+    [SerializeField] private LootComponent playerRadar;
 
     [Header("Event Channels")]
     [SerializeField] private InventorySlotParameterEventChannelSO onItemAddedEventChannel;
@@ -68,6 +67,13 @@ public class LootController : MonoBehaviour, IItemContainer
         DragDropManager dragManager = FindObjectOfType<DragDropManager>();
         if (dragManager != null)
             dragManager.UnregisterContainer(this);
+    }
+
+    public void RegisterPlayerRadar(LootComponent radar)
+    {
+        playerRadar = radar;
+        playerRadar.OnLootListChanged += RefreshLootGrid;
+        RefreshLootGrid(); // Render đồ ngay khi đăng ký
     }
 
     // ==========================================
@@ -127,22 +133,7 @@ public class LootController : MonoBehaviour, IItemContainer
 
     public void DropItemAtPosition(Vector3 worldPosition, BaseItemDataSO itemData, int quantity = 1)
     {
-        if (genericDropPrefab != null)
-        {
-            // Nhích lên 0.5f để đồ không bị kẹt dưới đất
-            GameObject droppedGO = Instantiate(genericDropPrefab, worldPosition + new Vector3(0, 0.5f, 0), Quaternion.identity);
-
-            if (droppedGO.TryGetComponent(out ItemPickup pickupInfo))
-            {
-                pickupInfo.ItemData = itemData;
-                pickupInfo.Quantity = quantity;
-                // Tạo lực ném ngẫu nhiên cho cục đồ văng lên như một vụ nổ nhỏ
-                if (droppedGO.TryGetComponent(out Rigidbody rb))
-                {
-                    rb.AddForce(new Vector3(Random.Range(-2f, 2f), 4f, Random.Range(-2f, 2f)), ForceMode.Impulse);
-                }
-            }
-        }
+        ItemSpawner.Instance.SpawnItem(worldPosition, itemData, quantity);
     }
 
 
@@ -210,26 +201,14 @@ public class LootController : MonoBehaviour, IItemContainer
     // VỨT ĐỒ: Kéo từ tay vào vùng Loot -> Đẻ ra cục 3D dưới đất
     public bool TryDropItem(Vector2 mousePosition, BaseItemDataSO itemData, int quantity, int rotation)
     {
-        if (genericDropPrefab != null && playerRadar != null)
+        if (playerRadar != null)
         {
             // Tìm vị trí dưới chân Player để đẻ đồ
-            Vector3 spawnPos = playerRadar.transform.position + new Vector3(0, 0.5f, 0);
+            Vector3 spawnPos = playerRadar.transform.position;
 
-            // Đẻ ra cục 3D
-            GameObject droppedGO = Instantiate(genericDropPrefab, spawnPos, Quaternion.identity);
-
-            // Gắn data vào cục 3D vừa đẻ
-            if (droppedGO.TryGetComponent(out ItemPickup pickupInfo))
-            {
-                pickupInfo.ItemData = itemData;
-                pickupInfo.Quantity = quantity;
-
-                // Mẹo nhỏ xô đẩy cục đồ cho văng ra tự nhiên (Nếu bạn có Rigidbody)
-                if (droppedGO.TryGetComponent(out Rigidbody rb))
-                {
-                    rb.AddForce(new Vector3(Random.Range(-2f, 2f), 3f, Random.Range(-2f, 2f)), ForceMode.Impulse);
-                }
-            }
+            // Gọi ItemSpawner để vứt đồ
+            ItemSpawner.Instance.SpawnItem(spawnPos, itemData, quantity);
+            
             return true;
         }
         return false;
