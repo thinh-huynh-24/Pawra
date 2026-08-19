@@ -1,12 +1,16 @@
 using UnityEngine;
 using System;
 
-public class FarmGridArea : MonoBehaviour
+public class FarmGridArea : MonoBehaviour, ISaveable
 {
     [Header("Cấu hình Lưới")]
     public int width = 10;
     public int height = 10;
     public float cellSize = 2f;
+
+    [Header("Databases for Save/Load")]
+    public StructureDataDataBase structureDatabase;
+    public CropDataDatabaseSO cropDatabase;
 
     // SỬ DỤNG GRID3D CORE CỦA BẠN! Lưới này sẽ chứa các StructureData.
     private Grid3D<StructureData> grid;
@@ -113,6 +117,99 @@ public class FarmGridArea : MonoBehaviour
         if (grid != null)
         {
             grid.OnDrawGizmos();
+        }
+    }
+
+    // ==========================================
+    // TÍNH NĂNG SAVE/LOAD GAME (ISaveable)
+    // ==========================================
+    public void LoadData(GameData data)
+    {
+        if (structureDatabase == null || cropDatabase == null)
+        {
+            Debug.LogWarning("[FarmGridArea] Thiếu StructureDatabase hoặc CropDatabase, không thể Load Farming!");
+            return;
+        }
+
+        structureDatabase.Initialize();
+        cropDatabase.Initialize();
+
+        // 1. Dọn dẹp nông trại cũ
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                if (grid.GetValue(x, y) != null)
+                {
+                    RemoveStructure(new Vector2Int(x, y));
+                }
+            }
+        }
+
+        // 2. Tái tạo lại từ file Save
+        if (data.farmData != null)
+        {
+            foreach (var savedPlot in data.farmData)
+            {
+                if (structureDatabase.TryGet(savedPlot.structureID, out StructureDataSO structureSO))
+                {
+                    CropPlotData cropPlot = new CropPlotData(savedPlot.gridPosition, structureSO, this);
+                    cropPlot.CurrentState = savedPlot.currentState;
+                    cropPlot.WaterLevel = savedPlot.waterLevel;
+
+                    // Nếu có trồng cây, tái tạo lại cây trồng
+                    if (savedPlot.hasPlant && cropDatabase.TryGet(savedPlot.cropID, out CropDataSO cropSO))
+                    {
+                        cropPlot.NewPlantCrop(cropSO);
+                        if (cropPlot.PlantedCrop != null)
+                        {
+                            cropPlot.PlantedCrop.CurrentState = savedPlot.cropState;
+                            cropPlot.PlantedCrop.GrowthProgress = savedPlot.growthProgress;
+                        }
+                    }
+
+                    PlaceStructure(savedPlot.gridPosition, cropPlot);
+                }
+            }
+        }
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.farmData.Clear();
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                StructureData structure = grid.GetValue(x, y);
+                if (structure != null && structure.GridPosition.x == x && structure.GridPosition.y == y)
+                {
+                    if (structure is CropPlotData cropPlot)
+                    {
+                        CropPlotSaveData saveData = new CropPlotSaveData
+                        {
+                            gridPosition = cropPlot.GridPosition,
+                            structureID = cropPlot.StructureDataKey,
+                            waterLevel = cropPlot.WaterLevel,
+                            currentState = cropPlot.CurrentState,
+                            hasPlant = cropPlot.PlantedCrop != null
+                        };
+
+                        if (cropPlot.PlantedCrop != null)
+                        {
+                            saveData.cropID = cropPlot.PlantedCrop.PlantedCrop.GetKey(); // Lấy ID của SeedDataSO nếu PlantedCrop chứa nó, hoặc ID của CropDataSO?
+                            // CropDataSO chứa thông tin cây trồng, nhưng SeedItemDataSO chứa ID.
+                            // Vì CropPlantsData nhận đầu vào là CropDataSO. Ta cần lưu Key của CropDataSO.
+                            saveData.cropID = cropPlot.PlantedCrop.PlantedCrop.GetKey(); // CropDataSO cần có GetKey()
+                            saveData.cropState = cropPlot.PlantedCrop.CurrentState;
+                            saveData.growthProgress = cropPlot.PlantedCrop.GrowthProgress;
+                        }
+
+                        data.farmData.Add(saveData);
+                    }
+                }
+            }
         }
     }
 }

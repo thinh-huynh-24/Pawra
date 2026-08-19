@@ -15,8 +15,17 @@ public class CropPlotView : StructureView, IInteractable
         dirtMaterial = GetComponent<Renderer>().material;
         if (Data is CropPlotData cropData)
         {
-            // cropData.OnCropPlotStateChanged += HandleCropPlotUpdated;
             cropData.OnWaterLevelChanged += HandleWaterLevelUpdated;
+            // Đồng bộ visual mặt đất ngay khi khởi tạo
+            HandleWaterLevelUpdated(cropData.WaterLevel);
+
+            // Đồng bộ visual cây trồng ngay khi khởi tạo (Load Game)
+            if (cropData.PlantedCrop != null)
+            {
+                cropData.PlantedCrop.OnCropPlantsStateChanged += HandleCropPlantsUpdated;
+                HandleCropPlantsUpdated(cropData.PlantedCrop.CurrentState);
+            }
+
             cropData.OnNewPlantCrop += () =>
             {
                 if (cropData.PlantedCrop != null)
@@ -25,6 +34,7 @@ public class CropPlotView : StructureView, IInteractable
                     HandleCropPlantsUpdated(cropData.PlantedCrop.CurrentState);
                 }
             };
+            cropData.OnCropRemoved += HandleCropRemoved;
         }
     }
 
@@ -34,6 +44,7 @@ public class CropPlotView : StructureView, IInteractable
         {
             // cropData.OnCropPlotStateChanged -= HandleCropPlotUpdated;
             cropData.OnWaterLevelChanged -= HandleWaterLevelUpdated;
+            cropData.OnCropRemoved -= HandleCropRemoved;
         }
     }
 
@@ -128,6 +139,15 @@ public class CropPlotView : StructureView, IInteractable
         if (Data is CropPlotData cropData)
         {
             cropData.OnInteract(InteractComponent);
+        }
+    }
+
+    private void HandleCropRemoved()
+    {
+        if (currentCropPlant != null)
+        {
+            Destroy(currentCropPlant);
+            currentCropPlant = null;
         }
     }
 }

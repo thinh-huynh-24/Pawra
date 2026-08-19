@@ -10,10 +10,10 @@ public enum CropPlantsState
 
 public class CropPlantsData
 {
-    public CropPlotData ParentCropPlot { get; private set; }
-    public CropDataSO PlantedCrop { get; private set; }
-    public CropPlantsState CurrentState { get; private set; }
-    public int GrowthProgress { get; private set; } // Giá trị từ 0 đến 100, đại diện cho phần trăm tiến trình phát triển của cây
+    public CropPlotData ParentCropPlot { get; set; }
+    public CropDataSO PlantedCrop { get; set; }
+    public CropPlantsState CurrentState { get; set; }
+    public int GrowthProgress { get; set; } // Giá trị từ 0 đến 100, đại diện cho phần trăm tiến trình phát triển của cây
     public int GrowthDuration => PlantedCrop != null ? PlantedCrop.growthDuration : 0; // Thời gian cần để cây lớn lên (giây)
     //public int WaterLevel { get; private set; } // Mức nước từ 0 đến 100
 
@@ -28,10 +28,17 @@ public class CropPlantsData
 
 
 
-    public void UpdateGrowth(int time)
+    public void UpdateGrowth(int time, SeasonType currentSeason)
     {
         if (ParentCropPlot.WaterLevel <= 0)
         {
+            return;
+        }
+
+        // Kiểm tra xem mùa hiện tại có phù hợp với cây không
+        if (PlantedCrop != null && PlantedCrop.seasons != null && !PlantedCrop.seasons.Contains(currentSeason))
+        {
+            // Trái mùa -> Cây không phát triển
             return;
         }
 
@@ -39,13 +46,13 @@ public class CropPlantsData
         {
             GrowthProgress += time;
 
-            if (GrowthProgress >= 100 && CurrentState != CropPlantsState.ReadyToHarvest)
+            if (GrowthProgress >= GrowthDuration && CurrentState != CropPlantsState.ReadyToHarvest)
             {
                 GrowthProgress = 100;
                 CropPlantsStateChanged(CropPlantsState.ReadyToHarvest);
 
             }
-            else if (GrowthProgress >= 30 && CurrentState == CropPlantsState.Seeded)
+            else if (GrowthProgress >= (GrowthDuration * 0.3f) && CurrentState == CropPlantsState.Seeded)
             {
                 CropPlantsStateChanged(CropPlantsState.Growing);
             }

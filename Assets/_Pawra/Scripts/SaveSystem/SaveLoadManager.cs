@@ -25,12 +25,15 @@ public class SaveLoadManager : MonoBehaviour
         instance = this;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
         // Khởi tạo File Handler trỏ tới thư mục lưu trữ mặc định của hệ điều hành
         this.dataHandler = new FileDataHandler(Application.persistentDataPath, fileName);
-        this.saveableObjects = FindAllSaveableObjects();
+        
+        // Đợi một chút để đảm bảo tất cả các script khác (Inventory, UI, Managers...) đã chạy Awake/Start và đăng ký sự kiện thành công
+        yield return new WaitForSeconds(0.1f);
 
+        this.saveableObjects = FindAllSaveableObjects();
         LoadGame();
     }
 
@@ -39,8 +42,15 @@ public class SaveLoadManager : MonoBehaviour
         this.gameData = new GameData();
     }
 
+    public static bool IsLoading { get; private set; }
+
     public void LoadGame()
     {
+        IsLoading = true;
+
+        // Làm mới danh sách ISaveable đề phòng trường hợp có object vừa được spawn hoặc đang ẩn
+        this.saveableObjects = FindAllSaveableObjects();
+
         // 1. Load data từ ổ cứng
         this.gameData = dataHandler.Load();
 
@@ -58,10 +68,14 @@ public class SaveLoadManager : MonoBehaviour
         }
 
         Debug.Log("Loaded Game.");
+        IsLoading = false;
     }
 
     public void SaveGame()
     {
+        // Làm mới danh sách ISaveable đề phòng trường hợp có object vừa được spawn hoặc đang ẩn
+        this.saveableObjects = FindAllSaveableObjects();
+
         // 1. Thu thập dữ liệu từ tất cả các script có implement ISaveable
         foreach (ISaveable saveableObj in saveableObjects)
         {
@@ -82,8 +96,8 @@ public class SaveLoadManager : MonoBehaviour
 
     private List<ISaveable> FindAllSaveableObjects()
     {
-        // Tìm tất cả các object kiểu MonoBehaviour có implement interface ISaveable
-        IEnumerable<ISaveable> saveables = FindObjectsOfType<MonoBehaviour>()
+        // Tìm tất cả các object kiểu MonoBehaviour có implement interface ISaveable (bao gồm cả các object đang bị ẩn/inactive)
+        IEnumerable<ISaveable> saveables = FindObjectsOfType<MonoBehaviour>(true)
             .OfType<ISaveable>();
 
         return new List<ISaveable>(saveables);

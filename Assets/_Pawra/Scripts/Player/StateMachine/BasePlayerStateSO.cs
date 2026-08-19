@@ -14,12 +14,6 @@ public abstract class BasePlayerStateSO : ActiveEventStateSO
             UpdatePlayerState(player);
     }
 
-    sealed override public void FixedUpdateState(BaseStateManager stateManager)
-    {
-        if (stateManager is PlayerController player)
-            FixedUpdateState(player);
-    }
-
     sealed override public void ExitState(BaseStateManager stateManager)
     {
         if (stateManager is PlayerController player)
@@ -32,5 +26,4 @@ public abstract class BasePlayerStateSO : ActiveEventStateSO
     public abstract void EnterPlayerState(PlayerController player);
     public abstract void UpdatePlayerState(PlayerController player);
     public abstract void ExitPlayerState(PlayerController player);
-    public abstract void FixedUpdateState(PlayerController player);
 }

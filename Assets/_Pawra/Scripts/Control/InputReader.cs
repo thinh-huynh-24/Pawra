@@ -12,8 +12,10 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
     public event Action InteractEvent;
     public event Action<Vector2> LookEvent;
     public event Action SprintEvent;
-    public event Action<int> QuickSlotEvent;
-    public event Action<bool> SwitchToolEvent;
+    // public event Action<int> QuickSlotPressedEvent;
+    public event Action<bool> SwitchSlotEvent;
+    public bool IsPlayerInputActive => _inputActions != null && _inputActions.Player.enabled;
+
     // public event Action OpenInventoryEvent;
 
     // --- CÁC SỰ KIỆN CHO UI ---
@@ -205,21 +207,7 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
 
     public void OnQuickSlot(InputAction.CallbackContext context)
     {
-        if (context.performed)
-        {
-            // 1. Lấy tên của phím vừa bấm (ví dụ: "1", "2", "digit3"...)
-            string keyName = context.control.name;
 
-            // 2. Bóc lấy ký tự cuối cùng (luôn là số)
-            char lastChar = keyName[keyName.Length - 1];
-
-            // 3. Chuyển thành số nguyên thực sự
-            if (int.TryParse(lastChar.ToString(), out int slotNumber))
-            {
-                // 4. Bắn Event đi kèm với số slot vừa bấm
-                QuickSlotEvent?.Invoke(slotNumber);
-            }
-        }
     }
 
     public void OnSwitchTool(InputAction.CallbackContext context)
@@ -233,12 +221,12 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
             if (scrollValue.y > 0f)
             {
                 // Người chơi cuộn lên -> Tăng slot
-                SwitchToolEvent?.Invoke(true);
+                SwitchSlotEvent?.Invoke(true);
             }
             else if (scrollValue.y < 0f)
             {
                 // Người chơi cuộn xuống -> Giảm slot
-                SwitchToolEvent?.Invoke(false);
+                SwitchSlotEvent?.Invoke(false);
             }
         }
     }

@@ -2,16 +2,29 @@ using UnityEngine;
 using System;
 
 [RequireComponent(typeof(PlayerController))]
-public class StaminaComponent : MonoBehaviour
+public class StaminaComponent : MonoBehaviour, ISaveable
 {
     [Header("Stamina Settings")]
-    [SerializeField] private StaminaDataSO staminaData;
+    [SerializeField] private CurrentStaminaVariableSO staminaData;
 
-    // Gửi Event cho UI cập nhật. Dùng float hay int tùy UI của bạn.
-    public event Action<int, int> OnStaminaChanged;
+    [Header("Events")]
+    // Event này PHÁT RA cho UI và các hệ thống khác biết thể lực vừa bị đổi
+    [SerializeField] private IntParameterEventChannelSO OnStaminaChanged;
+
+    // Event này LẮNG NGHE các hệ thống khác (như đồ ăn, bị độc) yêu cầu thay đổi thể lực
+    [SerializeField] private IntParameterEventChannelSO OnRequestStaminaChange;
+
 
     // Thể lực HIỆN TẠI (Lưu bằng số nguyên Int)
-    public int CurrentStamina { get; private set; }
+    public int CurrentStamina
+    {
+        get => staminaData != null ? staminaData.Value : 0;
+        private set
+        {
+            if (staminaData != null)
+                staminaData.Value = value;
+        }
+    }
 
     // Các biến phục vụ cho Tick (Bộ đếm nhịp)
     private float consumeTimer = 0f;
@@ -22,14 +35,42 @@ public class StaminaComponent : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<PlayerController>();
-
-        if (staminaData != null)
-            CurrentStamina = staminaData.MaxStamina;
     }
 
     private void Start()
     {
-        OnStaminaChanged?.Invoke(CurrentStamina, staminaData.MaxStamina);
+        if (staminaData != null)
+        {
+            OnStaminaChanged?.RaiseEvent(CurrentStamina);
+        }
+    }
+
+    private void OnEnable()
+    {
+        OnRequestStaminaChange?.RegisterListener(OnStaminaChangedHandler);
+    }
+
+    private void OnDisable()
+    {
+        OnRequestStaminaChange?.UnregisterListener(OnStaminaChangedHandler);
+    }
+
+    private void OnStaminaChangedHandler(int value)
+    {
+        if (staminaData != null)
+        {
+            if (value >= 0)
+            {
+                AddStamina(value);
+            }
+            else
+            {
+                // Fix bug: Nếu value là số âm (-10), ta phải chuyển thành số dương (10) để hàm Consume trừ đúng
+                ConsumeStamina(Mathf.Abs(value));
+            }
+            // Không cần gọi OnStaminaChanged?.RaiseEvent(CurrentStamina) ở đây nữa
+            // vì bên trong AddStamina và ConsumeStamina đã tự động gọi rồi!
+        }
     }
 
     public bool HasEnoughStamina(int amount)
@@ -44,7 +85,19 @@ public class StaminaComponent : MonoBehaviour
         if (CurrentStamina < 0)
             CurrentStamina = 0;
 
-        OnStaminaChanged?.Invoke(CurrentStamina, staminaData.MaxStamina);
+        OnStaminaChanged?.RaiseEvent(CurrentStamina);
+    }
+
+    public void AddStamina(int amount)
+    {
+        if (staminaData == null)
+            return;
+
+        CurrentStamina += amount;
+        if (CurrentStamina > staminaData.MaxValue)
+            CurrentStamina = staminaData.MaxValue;
+
+        OnStaminaChanged?.RaiseEvent(CurrentStamina);
     }
 
     // --- HỆ THỐNG TICK DÀNH CHO TRỪ LIÊN TỤC (Chạy nhanh, Bị độc...) ---
@@ -61,7 +114,10 @@ public class StaminaComponent : MonoBehaviour
     // --- HỆ THỐNG TICK DÀNH CHO HỒI PHỤC (Nghỉ ngơi) ---
     public void RegenStaminaTick(int amountPerTick, float tickInterval)
     {
-        if (CurrentStamina >= staminaData.MaxStamina)
+        if (staminaData == null)
+            return;
+
+        if (CurrentStamina >= staminaData.MaxValue)
         {
             regenTimer = 0f; // Đầy rồi thì reset timer
             return;
@@ -71,10 +127,10 @@ public class StaminaComponent : MonoBehaviour
         if (regenTimer >= tickInterval)
         {
             CurrentStamina += amountPerTick;
-            if (CurrentStamina > staminaData.MaxStamina)
-                CurrentStamina = staminaData.MaxStamina;
+            if (CurrentStamina > staminaData.MaxValue)
+                CurrentStamina = staminaData.MaxValue;
 
-            OnStaminaChanged?.Invoke(CurrentStamina, staminaData.MaxStamina);
+            OnStaminaChanged?.RaiseEvent(CurrentStamina);
             regenTimer -= tickInterval;
         }
     }
@@ -84,5 +140,22 @@ public class StaminaComponent : MonoBehaviour
     {
         consumeTimer = 0f;
         regenTimer = 0f;
+    }
+
+    public void LoadData(GameData data)
+    {
+        if (staminaData != null)
+        {
+            CurrentStamina = data.playerStamina;
+            OnStaminaChanged?.RaiseEvent(CurrentStamina);
+        }
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        if (staminaData != null)
+        {
+            data.playerStamina = CurrentStamina;
+        }
     }
 }

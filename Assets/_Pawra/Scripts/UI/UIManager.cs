@@ -6,6 +6,9 @@ public class UIManager : MonoBehaviour
     [Header("Input Settings")]
     [SerializeField] private InputReader inputReader;
 
+    [Header("Event Channels")]
+    [SerializeField] private VoidEventChannelSO onToggleInventoryEventChannel;
+
     // Từ điển để tìm kiếm UI theo tên (ViewType) cực nhanh
     private Dictionary<ViewType, UIView> viewDictionary = new Dictionary<ViewType, UIView>();
 
@@ -53,6 +56,11 @@ public class UIManager : MonoBehaviour
             // Lắng nghe sự kiện bấm nút Hủy / Quay lại (bấm Esc)
             inputReader.UICancelEvent += CloseTopView;
         }
+
+        if (onToggleInventoryEventChannel != null)
+        {
+            onToggleInventoryEventChannel.RegisterListener(HandleToggleInventory);
+        }
     }
 
     private void OnDisable()
@@ -62,11 +70,24 @@ public class UIManager : MonoBehaviour
             inputReader.ToggleInventoryEvent -= HandleToggleInventory;
             inputReader.InventoryCancel -= CloseInventoryView;
         }
+
+        if (onToggleInventoryEventChannel != null)
+        {
+            onToggleInventoryEventChannel.UnregisterListener(HandleToggleInventory);
+        }
     }
 
     private void HandleToggleInventory()
     {
         //Debug.Log("[UIManager] Nhận sự kiện Toggle Inventory (Tab/I)");
+        ToggleView(ViewType.Inventory);
+    }
+
+    /// <summary>
+    /// Hàm public để gọi thẳng từ Event Channel hoặc OnClick của Button trên UI
+    /// </summary>
+    public void ToggleInventoryUI()
+    {
         ToggleView(ViewType.Inventory);
     }
     private void CloseInventoryView()

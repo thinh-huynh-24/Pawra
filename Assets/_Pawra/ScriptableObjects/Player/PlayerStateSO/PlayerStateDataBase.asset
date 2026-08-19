@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96b53a85d219f104baa8b2a37fd7b516, type: 3}
+  m_Name: PlayerStateDataBase
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateDataBaseSO
+  dataList:
+  - {fileID: 11400000, guid: 8b31ecc1edb59614391b21a6d9cb274c, type: 2}
+  - {fileID: 11400000, guid: 6b19f88f206431f429086feade4c29aa, type: 2}
+  - {fileID: 11400000, guid: 2f3f3e4c3b13d4345b0a250e0ec19519, type: 2}
+  - {fileID: 11400000, guid: f54cdc2904ab84f4b9721f280504098b, type: 2}
+  - {fileID: 11400000, guid: e6bbb884cda69994e9230e9ce15aea4b, type: 2}

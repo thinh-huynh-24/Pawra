@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class WeatherManager : BaseStateManager
+public class WeatherManager : BaseStateManager, ISaveable
 {
     [Header("Runtime Data (Đã dọn rác WeatherSO)")]
     public BaseWeatherStateSO activeWeather;
@@ -138,7 +138,7 @@ public class WeatherManager : BaseStateManager
             Debug.LogWarning($"[Save/Load] Không tìm thấy thời tiết mang Key: {data.currentWeatherKey}");
         }
     }
-    
+
     public void SaveData(ref GameData data)
     {
         // Khi game cần Save, nhét dữ liệu hiện tại vào ref GameData

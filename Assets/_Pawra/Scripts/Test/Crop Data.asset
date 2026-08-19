@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Crop Data
   m_EditorClassIdentifier: Assembly-CSharp::CropDataSO
   dataKey: 
-  growthDuration: 60
+  growthDuration: 20
   harvestedItem: {fileID: 11400000, guid: a058db972ffa06e4f8b9c1959ffe9008, type: 2}
+  harvestedAmount: 1
+  seasons: 000000000100000002000000
   seedPrefab: {fileID: 4449095856670115973, guid: e503edabb7f5c0a41b966815643e93f7, type: 3}
   cropPrefab: {fileID: 4164770202311166478, guid: 2b3ed838d0dd9de48ae301e859026570, type: 3}
   harvestPrefab: {fileID: 7892186330543025488, guid: 3a4aa170c1fa2d54b8232b15ecfb7da2, type: 3}
+  deadPrefab: {fileID: 0}

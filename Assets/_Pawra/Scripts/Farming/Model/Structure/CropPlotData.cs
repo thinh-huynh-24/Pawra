@@ -7,14 +7,14 @@ public enum CropPlotState
 }
 
 [System.Serializable]
-public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, IInteractable
+public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver
 {
     [Header("Dữ liệu Cây trồng")]
     public CropPlotState CurrentState { get; set; }
     public int WaterLevel { get; set; } = 0;
     public int DriedTimeCont { get; set; } = 0;
 
-    public CropPlantsData PlantedCrop { get; private set; }
+    public CropPlantsData PlantedCrop { get; set; }
 
     public event System.Action<BaseItemDataSO, int> OnLootDropped;
 
@@ -41,11 +41,13 @@ public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, I
     }
 
     public event System.Action OnNewPlantCrop;
+    public event System.Action OnCropRemoved;
     public bool NewPlantCrop(CropDataSO cropDataSO)
     {
         if (PlantedCrop == null && (CurrentState == CropPlotState.Wet || CurrentState == CropPlotState.Dried))
         {
             PlantedCrop = new CropPlantsData(GridPosition, cropDataSO, this);
+            DriedTimeCont = 0;
             OnNewPlantCrop?.Invoke();
             return true; // Trồng thành công
         }
@@ -56,7 +58,7 @@ public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, I
     public bool OnToolHit(FarmTool tool)
     {
         bool success = false;
-        if (tool == FarmTool.Shovel)
+        if (tool == FarmTool.Hoe)
         {
             CropTimeManager.Instance.UnregisterCrop(this);
             ParentGridArea.RemoveStructure(GridPosition);
@@ -64,6 +66,13 @@ public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, I
         }
         else if (tool == FarmTool.WateringCan && (CurrentState == CropPlotState.Dried || CurrentState == CropPlotState.Wet))
         {
+            // Kiểm tra mùa đông: Nếu là mùa đông thì không thể tưới nước
+            if (CropTimeManager.Instance != null && CropTimeManager.Instance.CurrentSeason == SeasonType.Winter)
+            {
+                Debug.Log("[CropPlotData] Mùa đông nước bị đóng băng, không thể tưới!");
+                return false;
+            }
+
             Debug.Log($"[CropPlotData] Tưới nước cho ô đất tại {GridPosition}. Mức nước trước: {WaterLevel}");
             WaterLevelChanged(20); // Tăng mức nước lên 20 đơn vị
             success = true; // Tưới nước thành công
@@ -76,50 +85,54 @@ public class CropPlotData : StructureData, IFarmToolTarget, IFarmItemReceiver, I
     {
         if ((CurrentState == CropPlotState.Wet || CurrentState == CropPlotState.Dried) && itemData is SeedItemDataSO seedData)
         {
-            NewPlantCrop(seedData.CropData); // Gieo hạt giống vào ô đất
-            return true; // Trồng thành công (Balo sẽ bị trừ 1 hạt giống)
+            return NewPlantCrop(seedData.CropData); // Gieo hạt giống vào ô đất (trả về true nếu thành công)
         }
         return false;
     }
 
-    // 3. KHI TƯƠNG TÁC
-    public void OnInteract(InteractComponent InteractComponent)
+    // 3. KHI TƯƠNG TÁC (Ấn phím E / Chuột phải)
+    public void OnInteract(InteractComponent interactComponent)
     {
         //Debug.Log($"[CropPlotData] Player tương tác với ô đất tại {GridPosition}, trạng thái hiện tại: {CurrentState}");
-        BaseItemDataSO itemData = InteractComponent.CurrentEquippedItem?.itemData;
-        int quantity = InteractComponent.CurrentEquippedItem?.quantity ?? 0;
+
+        HotbarSlot currentSlot = interactComponent.CurrentEquippedItem;
+        BaseItemDataSO itemData = currentSlot?.itemData;
+        int quantity = currentSlot?.quantity ?? 0;
+
+        if (PlantedCrop != null && PlantedCrop.CurrentState == CropPlantsState.Dead)
+        {
+            //Debug.Log($"Nhổ cây chết {PlantedCrop.PlantedCrop.name}!");
+            PlantedCrop = null;
+            DriedTimeCont = 0;
+            OnCropRemoved?.Invoke();
+            return;
+        }
 
         if (PlantedCrop != null && PlantedCrop.CurrentState == CropPlantsState.ReadyToHarvest)
         {
-            Debug.Log($"Thu hoạch thành công {PlantedCrop.PlantedCrop.name}!");
-            // OnLootDropped?.Invoke(PlantedCrop.PlantedCrop.harvestedItem, 1); // Giả sử mỗi lần thu hoạch được 1 sản phẩm
-            LootController.Instance.DropItemAtPosition(InteractComponent.transform.position, PlantedCrop.PlantedCrop.harvestedItem, 1);
+            //Debug.Log($"Thu hoạch thành công {PlantedCrop.PlantedCrop.name}!");
+
+            // Nếu bạn có hệ thống rớt đồ ra ngoài không gian thì dùng cái này:
+            ItemSpawner.Instance.SpawnItem(interactComponent.transform.position, PlantedCrop.PlantedCrop.harvestedItem, PlantedCrop.PlantedCrop.harvestedAmount);
 
             // Xóa cây, trở về đất đã xới
             PlantedCrop.HarvestCrop();
-            //PlantedCrop = null;
+            PlantedCrop = null;
+            DriedTimeCont = 0;
+            OnCropRemoved?.Invoke();
         }
 
+        // Nếu đất trống, đang cầm hạt giống và bấm tương tác
         if ((CurrentState == CropPlotState.Dried || CurrentState == CropPlotState.Wet) && PlantedCrop == null && itemData != null && quantity > 0)
         {
             if (itemData is SeedItemDataSO)
             {
-                //Debug.Log($"Đang gieo hạt giống {itemData.name} tại ô đất {GridPosition}");
                 if (TryReceiveItem(itemData))
                 {
-                    InteractComponent.OnUseItem(1); // Trừ 1 hạt giống khỏi Balo
+                    interactComponent.OnUseItem(1); // Trừ 1 hạt giống khỏi Balo
                 }
             }
-
         }
-
-
     }
-
-    // public void UpdateWaterLevel(int amount)
-    // {
-    //     WaterLevel = Mathf.Clamp(WaterLevel + amount, 0, 100);
-    // }
-
 
 }

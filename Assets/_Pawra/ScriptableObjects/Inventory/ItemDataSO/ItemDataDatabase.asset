@@ -9,8 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568c4bf2c47d3fc4d9948a1636e2f818, type: 3}
+  m_Script: {fileID: 11500000, guid: cc04cc6fb213d2c4bb565b6bb0d8bbd2, type: 3}
   m_Name: ItemDataDatabase
   m_EditorClassIdentifier: Assembly-CSharp::ItemDataDatabaseSO
   dataList:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 27c7324c5767cd641a689e6ce8153337, type: 2}
+  - {fileID: 11400000, guid: 6490a917d3f8cfa4e8d57e2ed37c91dd, type: 2}
+  - {fileID: 11400000, guid: 30815ecd045571a4faa87f5372f1b149, type: 2}

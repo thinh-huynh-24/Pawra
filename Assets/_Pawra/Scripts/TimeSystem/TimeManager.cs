@@ -1,34 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 [System.Serializable]
-public struct TimeInfo
+public struct GameDateTime
 {
-    public int Hour;
     public int Minute;
-}
-
-[System.Serializable]
-public struct DateInfo
-{
+    public int Hour;
     public int Day;
     public int Year;
 }
 
-public class TimeManager : BaseSingleton<TimeManager>, ISaveable
+public class TimeManager : MonoBehaviour, ISaveable
 {
     [Header("Thời gian hiện tại (Internal)")]
-    [SerializeField] private TimeInfo currentTime;
-
-    [Header("Ngày tháng hiện tại (Internal)")]
-    [SerializeField] private DateInfo currentDate;
+    [SerializeField] private GameDateTime currentDateTime;
 
     [Header("Shared Variables (Cho Nông trại, NPC đọc)")]
-    [Tooltip("Kéo file CurrentTimeData.asset vào đây")]
-    public CurrentTimeVariableSO currentTimeVariable;
-    [Tooltip("Kéo file CurrentDateData.asset vào đây")]
-    public CurrentDateVariableSO currentDateVariable;
+    [Tooltip("Kéo file CurrentGameDateTimeData.asset vào đây")]
+    public CurrentGameDateTimeVariableSO currentDateTimeVariable;
 
     [Header("Cài đặt tốc độ")]
     [Tooltip("Số giây ngoài đời thực tương ứng với 1 phút trong game")]
@@ -45,26 +34,20 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
     private int minutesToSkip = 0; // Số phút còn lại cần tua
 
     [Header("Sự kiện")]
-    [SerializeField] private TimeInfoParameterEventChannelSO onTimeChanged;
+    [SerializeField] private GameDateTimeParameterEventChannelSO onDateTimeChanged;
     [SerializeField] private VoidEventChannelSO onHourChanged;
-    [SerializeField] private DateInfoParameterEventChannelSO onDateChanged;
     [SerializeField] private IntParameterEventChannelSO onDayChanged;
     [SerializeField] private SeasonConfigSOParameterEventChannelSO onSeasonChangedEvent;
 
     private float _accumulatedRealTime = 0f;
 
     // Public properties để các script khác có thể đọc (read-only)
-    public int Hour => currentTime.Hour;
-    public int Minute => currentTime.Minute;
-    public int Day => currentDate.Day;
-    public int Year => currentDate.Year;
-    public TimeInfo CurrentTime => currentTime;
-    public DateInfo CurrentDate => currentDate;
+    public int Hour => currentDateTime.Hour;
+    public int Minute => currentDateTime.Minute;
+    public int Day => currentDateTime.Day;
+    public int Year => currentDateTime.Year;
+    public GameDateTime CurrentDateTime => currentDateTime;
 
-    protected override void Awake()
-    {
-        base.Awake();
-    }
 
     private void Start()
     {
@@ -85,7 +68,7 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
 
     private void Update()
     {
-        HandleDebugInput();
+        // HandleDebugInput();
 
         // Nếu đang skip, dùng tốc độ cực nhanh, nếu không thì dùng tốc độ debug/bình thường
         float currentMultiplier = isSkipping ? skipTimeMultiplier : timeScaleMultiplier;
@@ -121,20 +104,20 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
         bool hourChanged = false;
         bool dayChanged = false;
 
-        int totalMinutes = currentTime.Minute + minutesToAdd;
-        currentTime.Minute = totalMinutes % 60;
+        int totalMinutes = currentDateTime.Minute + minutesToAdd;
+        currentDateTime.Minute = totalMinutes % 60;
         int hoursToAdd = totalMinutes / 60;
 
         if (hoursToAdd > 0)
         {
-            int totalHours = currentTime.Hour + hoursToAdd;
-            currentTime.Hour = totalHours % 24;
+            int totalHours = currentDateTime.Hour + hoursToAdd;
+            currentDateTime.Hour = totalHours % 24;
             int daysToAdd = totalHours / 24;
             hourChanged = true;
 
             if (daysToAdd > 0)
             {
-                currentDate.Day += daysToAdd;
+                currentDateTime.Day += daysToAdd;
                 dayChanged = true;
             }
         }
@@ -143,8 +126,8 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
         UpdateSharedVariables();
 
         // Phát sự kiện
-        if (onTimeChanged != null)
-            onTimeChanged.RaiseEvent(currentTime);
+        if (onDateTimeChanged != null)
+            onDateTimeChanged.RaiseEvent(currentDateTime);
 
         if (hourChanged)
         {
@@ -155,38 +138,32 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
         if (dayChanged)
         {
             if (onDayChanged != null)
-                onDayChanged.RaiseEvent(currentDate.Day);
-
-            if (onDateChanged != null)
-                onDateChanged.RaiseEvent(currentDate);
+                onDayChanged.RaiseEvent(currentDateTime.Day);
         }
     }
 
     // Hàm tiện ích: Ghi dữ liệu ra Shared SO
     private void UpdateSharedVariables()
     {
-        if (currentTimeVariable != null)
-            currentTimeVariable.Value = currentTime;
-
-        if (currentDateVariable != null)
-            currentDateVariable.Value = currentDate;
+        if (currentDateTimeVariable != null)
+            currentDateTimeVariable.Value = currentDateTime;
     }
 
-    private void HandleDebugInput()
-    {
-        // Khi đang dùng hệ thống Skip bằng code thì vô hiệu hóa Debug phím Space
-        if (isSkipping)
-            return;
+    // private void HandleDebugInput()
+    // {
+    //     // Khi đang dùng hệ thống Skip bằng code thì vô hiệu hóa Debug phím Space
+    //     if (isSkipping)
+    //         return;
 
-        if (Keyboard.current != null && Keyboard.current.spaceKey.isPressed)
-        {
-            timeScaleMultiplier = fastForwardMultiplier;
-        }
-        else
-        {
-            timeScaleMultiplier = 1f;
-        }
-    }
+    //     if (Keyboard.current != null && Keyboard.current.spaceKey.isPressed)
+    //     {
+    //         timeScaleMultiplier = fastForwardMultiplier;
+    //     }
+    //     else
+    //     {
+    //         timeScaleMultiplier = 1f;
+    //     }
+    // }
 
     // ==========================================
     // CÁC HÀM TUA NHANH THỜI GIAN CÔNG KHAI
@@ -231,17 +208,17 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
     private void HandleSeasonChanged(SeasonConfigSO newSeasonConfig)
     {
         // ... (Mình giữ nguyên logic cũ của bạn ở đây)
-        if (currentDate.Day >= newSeasonConfig.DaysInSeason)
+        if (currentDateTime.Day >= newSeasonConfig.DaysInSeason)
         {
-            currentDate.Day = 1;
+            currentDateTime.Day = 1;
 
             // (Lưu ý: Bạn có thể cần bổ sung biến isLastSeason vào SeasonConfigSO nếu nó đang báo lỗi đỏ)
-            // if (newSeasonConfig.isLastSeason) { currentDate.Year++; }
+            // if (newSeasonConfig.isLastSeason) { currentDateTime.Year++; }
 
             UpdateSharedVariables(); // Cập nhật lại ngày về 1 ra file SO
 
-            if (onDateChanged != null)
-                onDateChanged.RaiseEvent(currentDate);
+            if (onDateTimeChanged != null)
+                onDateTimeChanged.RaiseEvent(currentDateTime);
         }
     }
 
@@ -250,25 +227,21 @@ public class TimeManager : BaseSingleton<TimeManager>, ISaveable
     // ==========================================
     public void LoadData(GameData data)
     {
-        currentTime = data.currentTime;
-        currentDate = data.currentDay;
+        currentDateTime = data.currentDateTime;
 
         // Báo cho các Shared SO biết là vừa load game xong
         UpdateSharedVariables();
 
-        if (onTimeChanged != null)
-            onTimeChanged.RaiseEvent(currentTime);
+        if (onDateTimeChanged != null)
+            onDateTimeChanged.RaiseEvent(currentDateTime);
         if (onHourChanged != null)
             onHourChanged.RaiseEvent();
         if (onDayChanged != null)
-            onDayChanged.RaiseEvent(currentDate.Day);
-        if (onDateChanged != null)
-            onDateChanged.RaiseEvent(currentDate);
+            onDayChanged.RaiseEvent(currentDateTime.Day);
     }
 
     public void SaveData(ref GameData data)
     {
-        data.currentTime = currentTime;
-        data.currentDay = currentDate;
+        data.currentDateTime = currentDateTime;
     }
 }

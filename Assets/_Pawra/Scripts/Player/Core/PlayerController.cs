@@ -1,20 +1,20 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
-public class PlayerController : BaseStateManager
+[RequireComponent(typeof(CharacterController))]
+public class PlayerController : BaseStateManager, ISaveable
 {
     [Header("--- CORE COMPONENTS ---")]
     [Tooltip("Tự động lấy qua GetComponent")]
-    public Rigidbody RB { get; private set; }
+    public CharacterController CC { get; private set; }
 
     [Tooltip("Tự động lấy trong children")]
     public Animator Anim { get; private set; }
-
     public Transform CameraTransform;
 
     [Header("--- SUB-SYSTEMS ---")]
     [Tooltip("Các module chức năng, sẽ tự động lấy từ GameObject hoặc gán tay")]
     public MoveComponent MoveComponent;
+    [SerializeField] public CurrentStaminaVariableSO staminaData;
     public StaminaComponent StaminaComponent;
     public InteractComponent Interaction;
     public ToolsComponent ToolComponent;
@@ -23,10 +23,16 @@ public class PlayerController : BaseStateManager
     [Header("--- INPUT READING ---")]
     [SerializeField] private InputReader inputReader;
 
+    [Header("--- PLAYER STATE VARIABLES ---")]
+    [SerializeField] public CurrentToolVariableSO currentToolVariable; // Biến ScriptableObject để lưu công cụ hiện tại, có thể được các module khác đọc
+
     // Các Module khác sẽ đọc dữ liệu từ các biến này
-    public Vector2 MoveInput { get; private set; }
-    public bool IsSprinting { get; private set; }
-    // Có thể thêm IsInteracting, IsJumping,... sau này
+    public Vector2 MoveInput { get; set; }
+    public bool IsIdle { get; set; }
+    public bool IsSprinting { get; set; }
+    public bool IsWalking { get; set; }
+    public bool IsInteracting { get; set; }
+    public bool IsUsingTool { get; set; }
 
     [Header("--- STATE MACHINE ---")]
     [SerializeField] private PlayerStateDataBaseSO playerStateDatabase;
@@ -39,7 +45,7 @@ public class PlayerController : BaseStateManager
     private void Awake()
     {
         // Khởi tạo các Core Components một cách tự động
-        RB = GetComponent<Rigidbody>();
+        CC = GetComponent<CharacterController>();
         Anim = GetComponentInChildren<Animator>();
 
         // Nếu bạn muốn tự động lấy các sub-system, có thể dùng GetComponent ở đây
@@ -70,7 +76,6 @@ public class PlayerController : BaseStateManager
             inputReader.MoveEvent += OnMoveInput;
             inputReader.SprintEvent += OnSprintInput;
             inputReader.InteractEvent += OnInteractInput;
-            inputReader.SwitchToolEvent += HandleSwitchTool;
             inputReader.UseToolsEvent += HandleUseTool;
         }
     }
@@ -82,7 +87,7 @@ public class PlayerController : BaseStateManager
             inputReader.MoveEvent -= OnMoveInput;
             inputReader.SprintEvent -= OnSprintInput;
             inputReader.InteractEvent -= OnInteractInput;
-            inputReader.SwitchToolEvent -= HandleSwitchTool;
+            // inputReader.SwitchToolEvent -= HandleSwitchTool;
             inputReader.UseToolsEvent -= HandleUseTool;
         }
     }
@@ -91,44 +96,138 @@ public class PlayerController : BaseStateManager
     private void OnMoveInput(Vector2 direction)
     {
         MoveInput = direction;
+
+        if (IsUsingTool || IsInteracting)
+            return;
+
+        if (direction == Vector2.zero)
+        {
+            SwitchState("Idle");
+        }
+        else
+        {
+
+            if (!IsSprinting)
+            {
+                SwitchState("Walking");
+            }
+        }
     }
 
     private void OnSprintInput()
     {
-        IsSprinting = !IsSprinting; // Toggle hoặc Hold tùy logic của bạn
+        if (staminaData.Value <= 0)
+        {
+            return;
+        }
+
+        if (IsUsingTool || IsInteracting)
+            return;
+
+        if (IsSprinting)
+        {
+            SwitchState("Walking");
+        }
+
+        SwitchState("Sprinting");
     }
 
     private void OnInteractInput()
     {
-        // Giao việc xử lý Interact cho Module Interaction thay vì xử lý ngay trong Controller.
-        // Module Interaction sẽ kiểm tra xem State hiện tại có cho phép Interact không.
-        if (Interaction != null)
+        if (IsUsingTool || IsInteracting)
+            return;
+        if (Interaction != null && Interaction.CanInteract())
         {
-            // Gửi bản thân (Hub) sang để Module Interaction biết ai đang tương tác
-            Interaction.TryInteract();
+            ToolComponent?.TurnOffCurrentTool();
+            SwitchState("Interact");
         }
     }
 
-    private void HandleSwitchTool(bool forward)
-    {
-        if (ToolComponent != null)
-        {
-            ToolComponent.HandleSwitchTool(forward);
-        }
-    }
+    // private void HandleSwitchTool(bool forward)
+    // {
+    //     if (ToolComponent != null)
+    //     {
+    //         ToolComponent.HandleSwitchTool(forward);
+    //     }
+    // }
 
     private void HandleUseTool()
     {
-        if (ToolComponent != null)
+        if (IsUsingTool || IsInteracting)
+            return;
+        if (ToolComponent != null && ToolComponent.CurrentTool != null)
         {
-            ToolComponent.UseCurrentTool();
+            SwitchState("UseTool");
         }
     }
 
-    // --- TIỆN ÍCH CHO CÁC MODULE ---
-    // Ví dụ: Lấy state hiện tại một cách an toàn cho các module khác kiểm tra
+    public void OnToolAnimationEnded()
+    {
+        if (IsUsingTool)
+        {
+            if (MoveInput == Vector2.zero)
+            {
+                SwitchState("Idle");
+            }
+            else
+            {
+                SwitchState("Walking");
+            }
+        }
+
+    }
+
+    public void OnInteractAnimationEnded()
+    {
+        ToolComponent?.TurnOnCurrentTool();
+        if (MoveInput == Vector2.zero)
+        {
+            SwitchState("Idle");
+        }
+        else
+        {
+            SwitchState("Walking");
+        }
+    }
+
+    public void OnToolAnimationUse()
+    {
+        (GetCurrentPlayerState() as UseToolPlayerStateSO)?.OnToolAnimationUse(this);
+    }
+
+    public void OnInteractAnimationUse()
+    {
+        (GetCurrentPlayerState() as InteractPlayerStateSO)?.OnInteractAnimationEnded(this);
+    }
+
+    // Tiện ích: Lấy state hiện tại một cách an toàn cho các module khác kiểm tra
     public BasePlayerStateSO GetCurrentPlayerState()
     {
         return GetCurrentState() as BasePlayerStateSO;
+    }
+
+    // ==========================================
+    // TÍNH NĂNG SAVE/LOAD GAME (ISaveable)
+    // ==========================================
+    public void LoadData(GameData data)
+    {
+        // Khi Load Game, dịch chuyển Player tới vị trí đã lưu
+        // Lưu ý: Nếu có CharacterController hoặc Rigidbody can thiệp vào vị trí, 
+        // có thể cần disable chúng tạm thời trước khi gán transform.position.
+        this.transform.position = data.playerData.position;
+
+        // Cập nhật lại Rigidbody để tránh lỗi vật lý
+        if (CC != null)
+        {
+            CC.enabled = false;
+            this.transform.position = data.playerData.position;
+            CC.enabled = true;
+        }
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        // Khi Save Game, ghi vị trí hiện tại của Player vào file Save
+        data.playerData.position = this.transform.position;
     }
 }

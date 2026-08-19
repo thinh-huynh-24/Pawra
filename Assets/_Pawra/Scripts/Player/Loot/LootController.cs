@@ -201,6 +201,8 @@ public class LootController : MonoBehaviour, IItemContainer
     // VỨT ĐỒ: Kéo từ tay vào vùng Loot -> Đẻ ra cục 3D dưới đất
     public bool TryDropItem(Vector2 mousePosition, BaseItemDataSO itemData, int quantity, int rotation)
     {
+        if (quantity <= 0) return false;
+
         if (playerRadar != null)
         {
             // Tìm vị trí dưới chân Player để đẻ đồ

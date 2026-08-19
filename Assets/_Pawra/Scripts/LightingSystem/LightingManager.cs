@@ -8,6 +8,7 @@ public class LightingManager : MonoBehaviour
     [Header("Thiết lập ánh sáng")]
     [SerializeField] public LightingSO lightingPreset;
     [SerializeField] private Light directionalLight;
+    [SerializeField] private Light moonLight; // Mặt trăng quay song song
     [SerializeField] private Vector3 sunTransform; // Hiển thị góc xoay để debug
     [HideInInspector] public bool isBakingMode = false;
 
@@ -22,10 +23,10 @@ public class LightingManager : MonoBehaviour
 
     [Tooltip("Nhập giờ phút tay để test")]
     [SerializeField] private bool Debug = false;
-    [SerializeField] private TimeInfo DebugtimeInfo;
+    [SerializeField] private GameDateTime DebugtimeInfo;
 
     [Header("Sự kiện nhận để thay đổi thời gian")]
-    [SerializeField] private TimeInfoParameterEventChannelSO onTimeChanged;
+    [SerializeField] private GameDateTimeParameterEventChannelSO onTimeChanged;
 
     [Header("Scenario đã Bake")]
     public LightingSO[] bakedScenarios;
@@ -75,7 +76,7 @@ public class LightingManager : MonoBehaviour
     }
 #endif
 
-    private void HandleTimeChanged(TimeInfo timeInfo)
+    private void HandleTimeChanged(GameDateTime timeInfo)
     {
         // Chuyển đổi giờ phút sang chuẩn [0, 1]
         targetTimeNormalized = (timeInfo.Hour + timeInfo.Minute / 60f) / 24f;
@@ -118,6 +119,12 @@ public class LightingManager : MonoBehaviour
         {
             // --- DEBUG BẰNG CHỈNH GIỜ TAY ---
             targetTimeNormalized = (DebugtimeInfo.Hour + DebugtimeInfo.Minute / 60f) / 24f;
+            
+            if (targetTimeNormalized < currentTimeNormalized - 0.5f)
+                currentTimeNormalized -= 1f; // Xử lý khi qua ngày mới (23:59 -> 00:00)
+            else if (targetTimeNormalized > currentTimeNormalized + 0.5f)
+                currentTimeNormalized += 1f; // Xử lý lùi ngày
+                
             currentTimeNormalized = Mathf.Lerp(currentTimeNormalized, targetTimeNormalized, Time.deltaTime * 3f);
 
             // Cập nhật thanh trượt để dễ theo dõi
@@ -130,6 +137,9 @@ public class LightingManager : MonoBehaviour
             // --- CHẾ ĐỘ PLAY BÌNH THƯỜNG ---
             if (Application.isPlaying)
             {
+                if (targetTimeNormalized < currentTimeNormalized - 0.5f)
+                    currentTimeNormalized -= 1f; // Qua ngày mới 24h -> 0h
+                    
                 currentTimeNormalized = Mathf.Lerp(currentTimeNormalized, targetTimeNormalized, Time.deltaTime * 3f);
             }
             else
@@ -146,16 +156,34 @@ public class LightingManager : MonoBehaviour
 
     public void UpdateLighting(float timeNormalized, bool updateSunRotation)
     {
-        if (directionalLight != null)
+        if (updateSunRotation)
         {
-            if (updateSunRotation)
+            // 0h: -90 độ, 12h: 90 độ, 24h: 270 độ
+            float sunAngle = timeNormalized * 360f - 90f;
+            
+            if (directionalLight != null)
+                directionalLight.transform.localRotation = Quaternion.Euler(sunAngle, 35f, 0f);
+                
+            if (moonLight != null)
             {
-                // 0h: -90 độ, 12h: 90 độ, 24h: 270 độ
-                float angle = timeNormalized * 360f - 90f;
-                directionalLight.transform.localRotation = Quaternion.Euler(angle, 35f, 0f);
+                // Mặt trăng luôn đối diện mặt trời (cách 180 độ)
+                float moonAngle = sunAngle + 180f;
+                moonLight.transform.localRotation = Quaternion.Euler(moonAngle, 35f, 0f);
             }
-            sunTransform = directionalLight.transform.rotation.eulerAngles;
+            
+            // Unity Skybox mặc định chỉ vẽ 1 "Mặt trời". Để thấy mặt trăng, ta phải tráo đổi Sun Source.
+            // Ban ngày (6h - 18h) dùng mặt trời, ban đêm dùng mặt trăng.
+            if (directionalLight != null && moonLight != null)
+            {
+                if (timeNormalized >= 0.25f && timeNormalized <= 0.75f)
+                    RenderSettings.sun = directionalLight;
+                else
+                    RenderSettings.sun = moonLight;
+            }
         }
+        
+        if (directionalLight != null)
+            sunTransform = directionalLight.transform.rotation.eulerAngles;
 
         if (lightingPreset != null)
         {
@@ -167,6 +195,11 @@ public class LightingManager : MonoBehaviour
             {
                 directionalLight.color = lightingPreset.LightingData.DirectionalColor.Evaluate(timeNormalized);
                 directionalLight.intensity = lightingPreset.LightingData.DirectionalIntensity.Evaluate(timeNormalized);
+            }
+
+            if (moonLight != null)
+            {
+                moonLight.intensity = lightingPreset.LightingData.MoonIntensity.Evaluate(timeNormalized);
             }
         }
 

@@ -8,7 +8,7 @@ public class FarmController : MonoBehaviour
     // public float interactRadius = 2f; // Bán kính tương tác với công trình (máy móc, rương)
 
     public StructureDataDataBase structureDataDatabase; // Kéo thả Database của các công trình vào đây
-    public InputReader inputManager;    // Kéo thả InputReader vào đây
+    // public InputReader inputManager;    // Kéo thả InputReader vào đây
 
     public ToolParameterEventChannelSO onToolUsedEvent; // Kênh sự kiện để nhận thông tin công cụ hiện đang cầm
 

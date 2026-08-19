@@ -36,13 +36,11 @@ public class HotbarView : MonoBehaviour
         }
     }
 
-    // [HÀM MỚI] Kiểm tra xem chuột có nằm trên cả vùng Hotbar không?
     public bool IsMouseOver(Vector2 mousePos)
     {
         return GetSlotIndexAtPosition(mousePos) != -1;
     }
 
-    // [HÀM MỚI] Tìm xem chuột đang trỏ vào ô số mấy
     public int GetSlotIndexAtPosition(Vector2 mousePos)
     {
         for (int i = 0; i < slotImages.Length; i++)
@@ -52,25 +50,33 @@ public class HotbarView : MonoBehaviour
                 return i;
             }
         }
-        return -1; // Không trỏ vào ô nào
+        return -1;
     }
 
-    private void UpdateSlotVisual(int slotIndex, HotbarSlot slotData)
+    private void UpdateSlotVisual(int slotIndex, BaseItemDataSO itemData)
     {
         if (slotIndex < 0 || slotIndex >= slotImages.Length)
             return;
 
-        if (slotData != null && slotData.itemData != null)
+        if (itemData != null)
         {
-            slotImages[slotIndex].sprite = slotData.itemData.itemIcon;
+            if (itemData is IToolItemData toolData)
+            {
+                slotImages[slotIndex].sprite = toolData.HotBarIcon;
+            }
+            else
+            {
+                slotImages[slotIndex].sprite = itemData.itemIcon;
+            }
+            
             slotImages[slotIndex].color = Color.white;
 
-            // Nếu bạn có Text để đếm số lượng thì bật lên (Cần gán thủ công trong Editor nếu có)
             TextMeshProUGUI textUI = slotImages[slotIndex].GetComponentInChildren<TextMeshProUGUI>(true);
             if (textUI != null)
             {
-                textUI.text = slotData.quantity.ToString();
-                textUI.gameObject.SetActive(slotData.quantity > 1);
+                int quantity = model.GetQuantityAtSlot(slotIndex);
+                textUI.text = quantity.ToString();
+                textUI.gameObject.SetActive(quantity > 1);
             }
         }
         else
@@ -90,5 +96,16 @@ public class HotbarView : MonoBehaviour
             return;
         highlightRect.gameObject.SetActive(true);
         highlightRect.position = slotImages[activeSlotIndex].rectTransform.position;
+    }
+
+    // Bổ sung hàm này để Controller gọi mỗi khi kho đồ thay đổi
+    public void RefreshAllSlots()
+    {
+        if (model == null || model.Slots == null || slotImages == null) return;
+
+        for (int i = 0; i < slotImages.Length; i++)
+        {
+            UpdateSlotVisual(i, model.Slots[i]);
+        }
     }
 }

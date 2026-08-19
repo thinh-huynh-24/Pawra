@@ -11,9 +11,14 @@ public class CropTimeManager : MonoBehaviour
 
     [SerializeField] private int DriedTimeLimit = 60;
 
-    // Sự kiện bắn ra khi có bất kỳ cây nào thay đổi trạng thái (Để View cập nhật hình ảnh)
+    [Header("Environment")]
+    [SerializeField] private CurrentSeasonVariableSO currentSeason;
+    [SerializeField] private CurrentWeatherVariableSO currentWeather;
 
-    public TimeInfoParameterEventChannelSO onTimeTickEventChannel;
+    public SeasonType CurrentSeason => currentSeason != null ? currentSeason.Value : SeasonType.Spring;
+    public string CurrentWeather => currentWeather != null ? currentWeather.Value : "";
+
+    public GameDateTimeParameterEventChannelSO onTimeTickEventChannel;
     //public event Action<CropPlotData> OnCropUpdated;
 
     private void Awake()
@@ -56,33 +61,49 @@ public class CropTimeManager : MonoBehaviour
     // HÀM NÀY SẼ ĐƯỢC GỌI BỞI HỆ THỐNG THỜI GIAN CỦA BẠN 
     // (Ví dụ: Chuyển ngày mới, hoặc mỗi 1 giờ in-game)
     // ===============================================
-    public void ProcessTimeTick(TimeInfo time)
+    public void ProcessTimeTick(GameDateTime time)
     {
+
+        if (activeCrops.Count == 0)
+            return; // Không có cây trồng nào để xử lý
+
+        bool isRaining = CurrentWeather == "Rain" || CurrentWeather == "Storm";
+
         // Quét ngược từ cuối danh sách lên (chuẩn tối ưu hóa)
         for (int i = activeCrops.Count - 1; i >= 0; i--)
         {
             CropPlotData crop = activeCrops[i];
-            crop.PlantedCrop?.UpdateGrowth(1); // Cập nhật tiến trình phát triển của cây trồng
-            crop.WaterLevelChanged(-1); // Giảm mức nước đi 1 đơn vị mỗi lần tick
-            if (crop.WaterLevel <= 0)
+
+            if (isRaining)
             {
-                crop.CropPlotStateChanged(CropPlotState.Dried); // Thay đổi trạng thái ô đất sang Dried
-                crop.DriedTimeCont++;
-                if (crop.DriedTimeCont >= DriedTimeLimit)
-                {
-                    // Cây chết khô
-                    Debug.Log($"[CropManager] Cây tại {crop.GridPosition} đã chết khô!");
-                    crop.PlantedCrop.CropPlantsStateChanged(CropPlantsState.Dead);
-                    crop.DriedTimeCont = 0; // Reset bộ đếm thời gian khô
-                    UnregisterCrop(crop); // Hủy đăng ký cây trồng này khỏi CropTimeManager
-                }
+                // Nếu trời mưa, đất luôn tự động được tưới
+                crop.WaterLevelChanged(1);
             }
             else
             {
-                crop.DriedTimeCont = 0; // Reset bộ đếm nếu có nước
+                // Không mưa thì giảm mức nước
+                crop.WaterLevelChanged(-1);
+            }
+
+            // Truyền Mùa hiện tại vào để cập nhật tiến trình phát triển của cây trồng
+            crop.PlantedCrop?.UpdateGrowth(1, CurrentSeason);
+
+            if (crop.WaterLevel <= 0)
+            {
+                crop.CropPlotStateChanged(CropPlotState.Dried); // Thay đổi trạng thái ô đất sang Dried
+
+                if (crop.PlantedCrop != null)
+                {
+                    crop.DriedTimeCont++;
+                    if (crop.DriedTimeCont >= DriedTimeLimit)
+                    {
+                        if (crop.PlantedCrop.CurrentState != CropPlantsState.Dead)
+                        {
+                            crop.PlantedCrop.CropPlantsStateChanged(CropPlantsState.Dead);
+                        }
+                    }
+                }
             }
         }
-
-        //Debug.Log($"[CropManager] Đã xử lý thời gian cho {activeCrops.Count} cây trồng!");
     }
 }

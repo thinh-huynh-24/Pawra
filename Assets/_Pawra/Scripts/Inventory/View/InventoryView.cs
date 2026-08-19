@@ -9,14 +9,16 @@ public class InventoryView : MonoBehaviour
     public RectTransform gridPanel;
     public int cellSize = 50;
 
+    // Mapping from InventorySlot to its visual representation (GameObject)
     private Dictionary<InventorySlot, GameObject> slotToVisualMap = new Dictionary<InventorySlot, GameObject>();
 
-    // Hàm mới: Kiểm tra xem con chuột có đang lơ lửng trên Balo không?
+    // Check if the mouse is over the inventory grid panel
     public bool IsMouseOver(Vector2 mousePosition)
     {
         return RectTransformUtility.RectangleContainsScreenPoint(gridPanel, mousePosition);
     }
 
+    //Get the grid position based on the mouse position
     public Vector2Int GetGridPosition(Vector2 mousePosition)
     {
         Vector2 localPoint;
@@ -26,11 +28,13 @@ public class InventoryView : MonoBehaviour
         return new Vector2Int(x, y);
     }
 
+    // Check if a visual representation exists for a given InventorySlot
     public bool HasVisual(InventorySlot slot)
     {
         return slotToVisualMap.ContainsKey(slot);
     }
 
+    // Update the quantity text for a given InventorySlot's visual representation
     public void UpdateItemQuantity(InventorySlot slot)
     {
         if (slotToVisualMap.TryGetValue(slot, out GameObject visual))
@@ -49,6 +53,7 @@ public class InventoryView : MonoBehaviour
         }
     }
 
+    // Create a visual representation for a given InventorySlot
     public void CreateItemVisual(InventorySlot slot, BaseGrid<InventorySlot> gridArray)
     {
         GameObject newObject = Instantiate(slot.itemData.panelPrefab, gridPanel);
@@ -64,6 +69,7 @@ public class InventoryView : MonoBehaviour
         UpdateItemQuantity(slot);
     }
 
+    // Remove the visual representation for a given InventorySlot
     public void RemoveItemVisual(InventorySlot slot)
     {
         if (slotToVisualMap.TryGetValue(slot, out GameObject visual))
@@ -73,7 +79,7 @@ public class InventoryView : MonoBehaviour
         }
     }
 
-    // Tự động xoay chữ số đếm
+    // Update the rotation and position of the quantity text based on the item's rotation
     private void UpdateQuantityTextRotation(GameObject visual, int rotationIndex)
     {
         TextMeshProUGUI textUI = visual.GetComponentInChildren<TextMeshProUGUI>(true);
@@ -112,6 +118,7 @@ public class InventoryView : MonoBehaviour
         }
     }
 
+    // Set up the pivot point of the visual representation based on the item's rotation and size
     private void SetupVisualPivot(GameObject visual, BaseItemDataSO itemData, int rotationIndex)
     {
         if (visual == null || itemData == null)
@@ -142,6 +149,7 @@ public class InventoryView : MonoBehaviour
         rectTransform.pivot = new Vector2(px, py);
     }
 
+    // Set the position of the visual representation based on the grid position and cell size
     private void SetVisualPosition(GameObject visual, Vector2Int gridPosition, BaseGrid<InventorySlot> gridArray)
     {
         if (visual != null)

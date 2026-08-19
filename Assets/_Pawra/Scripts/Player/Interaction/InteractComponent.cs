@@ -7,9 +7,11 @@ public class InteractComponent : MonoBehaviour
     // Tùy chọn: Thêm LayerMask để chỉ quét những Layer có thể tương tác (giảm lag)
     public LayerMask interactableLayer;
 
-    [SerializeField] private HotbarSlotParameterEventChannelSO onItemEquippedEvent;
-    [SerializeField] private HotbarSlot currentEquippedItem;
+    private HotbarSlot currentEquippedItem;
     public HotbarSlot CurrentEquippedItem => currentEquippedItem;
+
+    [SerializeField] private HotbarSlotParameterEventChannelSO onItemEquippedEvent;
+
     [SerializeField] private IntParameterEventChannelSO onItemUsedEvent;
 
     void OnEnable()
@@ -25,7 +27,7 @@ public class InteractComponent : MonoBehaviour
     }
 
     // Bạn hãy gọi hàm này khi người chơi bấm phím E hoặc Chuột Phải
-    public void TryInteract()
+    public void Interact()
     {
 
         // Quét tìm tất cả Collider xung quanh
@@ -36,7 +38,7 @@ public class InteractComponent : MonoBehaviour
 
         foreach (var hitCollider in hits)
         {
-            //Debug.Log($"[InteractComponent] Phát hiện Collider: {hitCollider.name} tại {hitCollider.transform.position}");
+            Debug.Log($"[InteractComponent] Phát hiện Collider: {hitCollider.name} tại {hitCollider.transform.position}");
             // Dùng GetComponentInParent phòng trường hợp Collider nằm ở cục con
             IInteractable interactable = hitCollider.GetComponentInParent<IInteractable>();
 
@@ -50,26 +52,35 @@ public class InteractComponent : MonoBehaviour
                     closestInteractable = interactable;
                 }
             }
-            else
-            {
-            }
         }
 
         // Nếu tìm thấy thì Ra lệnh!
         if (closestInteractable != null)
         {
-            Debug.Log($"[InteractComponent] Tương tác với {closestInteractable} tại khoảng cách {minDistance}");
+            Debug.Log($"[InteractComponent] Tương tác với: {closestInteractable} tại khoảng cách {minDistance}");
             closestInteractable.OnInteract(this);
         }
+    }
+
+    public bool CanInteract()
+    {
+        // Quét tìm tất cả Collider xung quanh
+        Collider[] hits = Physics.OverlapSphere(transform.position, interactRadius, interactableLayer);
+
+        foreach (var hitCollider in hits)
+        {
+            IInteractable interactable = hitCollider.GetComponentInParent<IInteractable>();
+            if (interactable != null)
+            {
+                return true; // Có ít nhất một đối tượng có thể tương tác
+            }
+        }
+        return false; // Không có đối tượng nào có thể tương tác
     }
 
     private void OnItemEquipped(HotbarSlot hotbarSlot)
     {
         currentEquippedItem = hotbarSlot;
-        if (currentEquippedItem != null && currentEquippedItem.itemData != null)
-        {
-            Debug.Log($"[InteractComponent] Đang trang bị item: {currentEquippedItem.itemData.name} với số lượng {currentEquippedItem.quantity}");
-        }
     }
 
     public void OnUseItem(int quantity)

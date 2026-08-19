@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: CurrentTimeData
   m_EditorClassIdentifier: Assembly-CSharp::CurrentTimeVariableSO
   Value:
-    Hour: 0
-    Minute: 0
+    Minute: 57
+    Hour: 6
+    Day: 10
+    Year: 1

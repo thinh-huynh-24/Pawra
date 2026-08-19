@@ -35,9 +35,13 @@ public class DragDropManager : MonoBehaviour
         {
             // Chỉ dùng duy nhất sự kiện Click Chuột Trái
             inputReader.InventoryLeftClickEvent += HandleLeftClick;
-
+            inputReader.InventoryRightClickEvent += HandleRightClick;
             inputReader.InventoryUINavigateEvent += HandleMouseMove;
             inputReader.IRotateItemEvent += HandleRotate;
+
+            // Hủy kéo thả khi đóng UI
+            inputReader.ToggleInventoryEvent += CancelDrag;
+            inputReader.InventoryCancel += CancelDrag;
         }
     }
 
@@ -46,8 +50,12 @@ public class DragDropManager : MonoBehaviour
         if (inputReader != null)
         {
             inputReader.InventoryLeftClickEvent -= HandleLeftClick;
+            inputReader.InventoryRightClickEvent -= HandleRightClick;
             inputReader.InventoryUINavigateEvent -= HandleMouseMove;
             inputReader.IRotateItemEvent -= HandleRotate;
+
+            inputReader.ToggleInventoryEvent -= CancelDrag;
+            inputReader.InventoryCancel -= CancelDrag;
         }
     }
 
@@ -78,6 +86,15 @@ public class DragDropManager : MonoBehaviour
         }
     }
 
+    private void HandleRightClick()
+    {
+        // Nhấn chuột phải để thả 1 cái (hoặc 1 nửa)
+        if (isDragging)
+        {
+            TryDrop(true);
+        }
+    }
+
     private void TryPickup()
     {
         Vector2 mousePos = currentMousePosition;
@@ -89,7 +106,6 @@ public class DragDropManager : MonoBehaviour
                 {
                     isDragging = true;
                     sourceContainer = container;
-                    // THỰC THI TODO: Đẻ ra hình ảnh vật phẩm bám theo chuột
                     CreateDraggedVisual(draggedItem, draggedRotation, mousePos);
 
                     Debug.Log($"[DragManager] Đã NHẤC {draggedItem.name} lên!");
@@ -164,18 +180,59 @@ public class DragDropManager : MonoBehaviour
         UpdateTextUI();
     }
 
-    private void TryDrop()
+    private void TryDrop(bool isRightClick = false)
     {
         Vector2 mousePos = currentMousePosition;
         bool droppedSuccessfully = false;
+
+        // XÁC ĐỊNH SỐ LƯỢNG SẼ THẢ
+        int dropQuantity = isRightClick ? Mathf.CeilToInt(draggedQuantity / 2f) : draggedQuantity;
+        if (draggedQuantity > 0)
+        {
+            dropQuantity = Mathf.Clamp(dropQuantity, 1, draggedQuantity);
+        }
+        else
+        {
+            dropQuantity = 0; // Kéo shortcut (Ghost Item)
+        }
+
         foreach (var container in activeContainers)
         {
             if (container.IsMouseOver(mousePos))
             {
-                if (container.TryDropItem(mousePos, draggedItem, draggedQuantity, draggedRotation))
+                if (container.TryDropItem(mousePos, draggedItem, dropQuantity, draggedRotation))
                 {
                     droppedSuccessfully = true;
-                    Debug.Log($"[DragManager] Đã THẢ đồ thành công!");
+                    draggedQuantity -= dropQuantity; // Trừ đi lượng đồ đã thả
+                    if (isRightClick)
+                    {
+                        UpdateTextUI(); // Cập nhật số lượng hiển thị trên chuột
+                    }
+                    Debug.Log($"[DragManager] Đã THẢ {dropQuantity} đồ thành công!");
+                    break;
+                }
+                else
+                {
+                    Debug.Log($"[DragManager] THẢ đồ thất bại, không đủ chỗ hoặc không thể stack. Trả về chỗ cũ.");
+                    if (sourceContainer != null)
+                    {
+                        if (container is HotbarController && sourceContainer is LootController && dropQuantity > 0)
+                        {
+                            InventoryController inv = activeContainers.OfType<InventoryController>().FirstOrDefault();
+                            if (inv != null && inv.AutoPlaceItem(draggedItem, dropQuantity))
+                            {
+                                droppedSuccessfully = true;
+                                draggedQuantity -= dropQuantity;
+                                if (isRightClick) UpdateTextUI();
+                                break;
+                            }
+                        }
+
+                        // Thất bại thì trả lại toàn bộ đồ đang cầm trên tay về chỗ cũ
+                        sourceContainer.RevertItem(sourceContext, draggedItem, draggedQuantity, draggedRotation);
+                        droppedSuccessfully = true; // Để không chạy vào logic vứt đồ ra đất
+                        draggedQuantity = 0; // Trả hết nên không còn cầm gì
+                    }
                     break;
                 }
             }
@@ -184,32 +241,62 @@ public class DragDropManager : MonoBehaviour
         // Nếu click ra ngoài không khí (Thả hụt)
         if (!droppedSuccessfully && sourceContainer != null)
         {
-            // Tìm ông LootController trong danh sách (vì ổng biết cách đẻ đồ 3D)
-            LootController lootContainer = activeContainers.OfType<LootController>().FirstOrDefault();
-
-            if (lootContainer != null)
+            // Nếu đây là vật phẩm thật (có số lượng)
+            if (draggedQuantity > 0)
             {
-                // Cố gắng vứt đồ ra đất. Nếu vứt thất bại (do thiếu Prefab hoặc Player Radar), thì nhét lại vào túi!
-                bool success = lootContainer.TryDropItem(mousePos, draggedItem, draggedQuantity, draggedRotation);
-                if (success)
+                // Tìm ông LootController trong danh sách (vì ổng biết cách đẻ đồ 3D)
+                LootController lootContainer = activeContainers.OfType<LootController>().FirstOrDefault();
+
+                if (lootContainer != null)
                 {
-                    Debug.Log($"[DragManager] Ném đồ ra ngoài đất!");
+                    // Cố gắng vứt lượng dropQuantity ra đất
+                    bool success = lootContainer.TryDropItem(mousePos, draggedItem, dropQuantity, draggedRotation);
+                    if (success)
+                    {
+                        Debug.Log($"[DragManager] Ném {dropQuantity} đồ ra ngoài đất!");
+                        draggedQuantity -= dropQuantity; // Ném ra đất thành công thì trừ số lượng
+                        if (isRightClick)
+                        {
+                            UpdateTextUI(); // Cập nhật số lượng hiển thị trên chuột
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning("[DragManager] Không thể ném đồ ra đất. Trả TOÀN BỘ đồ lại vào túi!");
+                        sourceContainer.RevertItem(sourceContext, draggedItem, draggedQuantity, draggedRotation);
+                        draggedQuantity = 0;
+                    }
                 }
                 else
                 {
-                    Debug.LogWarning("[DragManager] Không thể ném đồ ra đất (có thể do chưa kéo Prefab trong LootController). Trả đồ lại vào túi!");
+                    // Phòng hờ nếu game không có LootController thì mới cất lại vào Balo
                     sourceContainer.RevertItem(sourceContext, draggedItem, draggedQuantity, draggedRotation);
+                    draggedQuantity = 0;
                 }
             }
             else
             {
-                // Phòng hờ nếu game không có LootController thì mới cất lại vào Balo
+                // Nếu đây chỉ là Shortcut (Ghost Item) từ Hotbar
+                // Ta chỉ việc gọi Revert (Hotbar sẽ tự phớt lờ, làm cho Shortcut bốc hơi)
                 sourceContainer.RevertItem(sourceContext, draggedItem, draggedQuantity, draggedRotation);
+                draggedQuantity = 0;
             }
         }
         // ===============================================================
-        ResetDrag();
+
+        // Nếu trên tay không còn món nào, kết thúc việc kéo thả
+        if (draggedQuantity <= 0)
+        {
+            ResetDrag();
+        }
+        else
+        {
+            // Nếu vẫn còn đồ trên tay (do vừa thả 1 nửa/1 cái), cập nhật lại số lượng hiển thị trên chuột
+            UpdateTextUI();
+        }
     }
+
+
 
     // =====================================
     // CÁC HÀM PHỤ TRỢ (Di chuyển, Xoay)
@@ -272,6 +359,17 @@ public class DragDropManager : MonoBehaviour
         TextMeshProUGUI textUI = draggedVisualObject.GetComponentInChildren<TextMeshProUGUI>(true);
         if (textUI != null)
         {
+            // Cập nhật giá trị số lượng
+            if (draggedQuantity > 1)
+            {
+                textUI.text = draggedQuantity.ToString();
+                textUI.gameObject.SetActive(true);
+            }
+            else
+            {
+                textUI.gameObject.SetActive(false);
+            }
+
             // 1. Text xoay ngược lại (+90) để luôn đứng thẳng
             textUI.rectTransform.localEulerAngles = new Vector3(0, 0, 90f * draggedRotation);
 
@@ -331,4 +429,14 @@ public class DragDropManager : MonoBehaviour
             Destroy(draggedVisualObject);
     }
 
+    private void CancelDrag()
+    {
+        if (isDragging && sourceContainer != null)
+        {
+            // Trả vật phẩm về đúng container đã lấy ra
+            sourceContainer.RevertItem(sourceContext, draggedItem, draggedQuantity, draggedRotation);
+            Debug.Log("[DragManager] Đã hủy kéo thả do đóng túi đồ, trả vật phẩm về chỗ cũ.");
+            ResetDrag();
+        }
+    }
 }

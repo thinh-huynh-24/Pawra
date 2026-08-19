@@ -1,46 +1,93 @@
 using UnityEngine;
 
-public class HotbarController : MonoBehaviour, IItemContainer
+using System.Collections.Generic;
+
+public class HotbarController : MonoBehaviour, IItemContainer, ISaveable
 {
+    // References to the HotbarView and InputReader components, as well as event channels for broadcasting item equipped and used events
     [Header("References")]
     [SerializeField] private HotbarView view;
     [SerializeField] private InputReader inputReader;
+    [SerializeField] private ItemDataDatabaseSO itemDatabase;
 
+    // Event channels for broadcasting item equipped and used events, as well as inventory sync events
     [Header("Broadcasting Events")]
-    [SerializeField] private HotbarSlotParameterEventChannelSO onToolEquippedEvent;
-
+    [SerializeField] private HotbarSlotParameterEventChannelSO onItemEquippedEvent;
     [SerializeField] private IntParameterEventChannelSO onItemUsedEvent;
+
+    // Event channels for broadcasting inventory sync events, allowing the hotbar to respond to changes in the inventory
+    [Header("Inventory Sync Events")]
+    [SerializeField] private InventorySlotParameterEventChannelSO onInventoryAddedEvent;
+    [SerializeField] private InventorySlotParameterEventChannelSO onInventoryRemovedEvent;
 
     private HotbarModel model;
     public HotbarModel Model => model;
 
-    private void Awake()
+    private PlayerController playerController;
+    private PlayerController GetPlayer()
     {
-        model = new HotbarModel(4);
-        if (view != null)
-            view.Setup(model);
+        if (playerController == null)
+            playerController = FindObjectOfType<PlayerController>();
+        return playerController;
+    }
 
-        // Đăng ký mình là một túi đồ có thể kéo thả
+    private void EnsureModelInitialized()
+    {
+        if (model != null)
+            return;
+
+        InventoryController inventory = FindObjectOfType<InventoryController>(true);
+        if (inventory != null && inventory.Model != null)
+        {
+            model = new HotbarModel(inventory.Model, 4);
+            model.OnSlotDataChanged -= HandleSlotDataChanged; // Tránh đăng ký nhiều lần
+            model.OnSlotDataChanged += HandleSlotDataChanged;
+            
+            if (view != null)
+                view.Setup(model);
+        }
+    }
+
+    private void Start()
+    {
+        EnsureModelInitialized();
+        if (model == null)
+        {
+            Debug.LogError("Hotbar: Không tìm thấy InventoryController (hoặc Inventory chưa chạy Awake)! Hệ thống sẽ tự thử kết nối lại sau.");
+        }
+        else
+        {
+            // Mặc định chọn slot đầu tiên (Slot 1) khi mới vào game
+            HandleHotkeyChanged(true);
+            HandleHotkeyChanged(false);
+        }
+
+        // Register this hotbar controller with the DragDropManager to enable drag-and-drop functionality
         DragDropManager dragManager = FindObjectOfType<DragDropManager>();
         if (dragManager != null)
             dragManager.RegisterContainer(this);
-
-
     }
 
     private void OnEnable()
     {
         if (inputReader != null)
-            inputReader.QuickSlotEvent += HandleHotkeyPressed;
+            inputReader.SwitchSlotEvent += HandleHotkeyChanged;
+        // inputReader.SlotPressedEvent += HandleHotkeyPressed;
 
         if (onItemUsedEvent != null)
             onItemUsedEvent.RegisterListener(OnUseItem);
+
+        if (onInventoryAddedEvent != null)
+            onInventoryAddedEvent.RegisterListener(OnInventoryChanged);
+
+        if (onInventoryRemovedEvent != null)
+            onInventoryRemovedEvent.RegisterListener(OnInventoryChanged);
     }
 
     private void OnDisable()
     {
         if (inputReader != null)
-            inputReader.QuickSlotEvent -= HandleHotkeyPressed;
+            inputReader.SwitchSlotEvent -= HandleHotkeyChanged;
 
         DragDropManager dragManager = FindObjectOfType<DragDropManager>();
         if (dragManager != null)
@@ -48,20 +95,115 @@ public class HotbarController : MonoBehaviour, IItemContainer
 
         if (onItemUsedEvent != null)
             onItemUsedEvent.UnregisterListener(OnUseItem);
+
+        if (onInventoryAddedEvent != null)
+            onInventoryAddedEvent.UnregisterListener(OnInventoryChanged);
+
+        if (onInventoryRemovedEvent != null)
+            onInventoryRemovedEvent.UnregisterListener(OnInventoryChanged);
     }
 
+    private void OnInventoryChanged(InventorySlot slot)
+    {
+        if (SaveLoadManager.IsLoading) return; // Không đồng bộ lúc đang load game
+
+        EnsureModelInitialized();
+        if (model != null)
+        {
+            // Cập nhật model: Nếu đồ bị vứt hết hoặc sử dụng hết, tự động gỡ khỏi hotbar
+            for (int i = 0; i < model.MaxSlots; i++)
+            {
+                if (model.Slots[i] != null && model.GetQuantityAtSlot(i) <= 0)
+                {
+                    model.AssignItemToSlot(i, null);
+                }
+            }
+
+            // Đồng bộ luôn số lượng của vật phẩm đang cầm trên tay (nếu có nhặt thêm/vứt bớt)
+            HandleSlotDataChanged(model.ActiveSlotIndex, model.GetActiveItem());
+        }
+
+        if (view != null)
+            view.RefreshAllSlots();
+    }
+
+    // Handles hotkey changes for switching the active hotbar slot, updating the model and broadcasting the equipped item event
+    private void HandleHotkeyChanged(bool isNext)
+    {
+        PlayerController player = GetPlayer();
+        if (player != null && (player.IsUsingTool || player.IsInteracting))
+            return; // Khóa việc đổi đồ khi đang dùng tool hoặc đang tương tác
+
+        EnsureModelInitialized();
+        if (model == null)
+            return;
+
+        int newIndex = model.ActiveSlotIndex + (isNext ? 1 : -1);
+        if (newIndex < 0)
+            newIndex = model.MaxSlots - 1;
+        if (newIndex >= model.MaxSlots)
+            newIndex = 0;
+
+        model.SetActiveSlot(newIndex);
+        BaseItemDataSO currentItem = model.GetActiveItem();
+
+        if (currentItem != null)
+            onItemEquippedEvent?.RaiseEvent(new HotbarSlot(currentItem, model.GetCurrentQuantity()));
+        else
+            onItemEquippedEvent?.RaiseEvent(null);
+    }
     private void HandleHotkeyPressed(int slotIndex)
     {
+        PlayerController player = GetPlayer();
+        if (player != null && (player.IsUsingTool || player.IsInteracting))
+            return; // Khóa việc đổi đồ khi đang dùng tool hoặc đang tương tác
+
+        EnsureModelInitialized();
+        if (model == null)
+            return;
+
         model.SetActiveSlot(slotIndex - 1);
         BaseItemDataSO currentItem = model.GetActiveItem();
 
-        //onItemUsedEvent?.RaiseEvent(currentItem);
-        onToolEquippedEvent?.RaiseEvent(new HotbarSlot(currentItem, model.GetCurrentQuantity()));
+        if (currentItem != null)
+            onItemEquippedEvent?.RaiseEvent(new HotbarSlot(currentItem, model.GetCurrentQuantity()));
+        else
+            onItemEquippedEvent?.RaiseEvent(null);
+    }
+
+    private void HandleSlotDataChanged(int slotIndex, BaseItemDataSO itemData)
+    {
+        if (model != null && slotIndex == model.ActiveSlotIndex)
+        {
+            if (itemData != null)
+                onItemEquippedEvent?.RaiseEvent(new HotbarSlot(itemData, model.GetCurrentQuantity()));
+            else
+                onItemEquippedEvent?.RaiseEvent(null);
+        }
     }
 
     private void OnUseItem(int quantity)
     {
-        RemoveActiveItem(quantity);
+        EnsureModelInitialized();
+        if (model == null)
+            return;
+
+        BaseItemDataSO activeItem = model.GetActiveItem();
+        if (activeItem != null)
+        {
+            InventoryController inventory = FindObjectOfType<InventoryController>(true);
+            if (inventory != null && inventory.Model != null)
+            {
+                // Consume the item from the inventory and update the hotbar model if the quantity reaches zero
+                inventory.Model.ConsumeItemAnywhere(activeItem, quantity);
+
+                // If the quantity of the active item is zero after consumption, clear the slot in the hotbar model
+                if (model.GetCurrentQuantity() <= 0)
+                {
+                    model.AssignItemToSlot(model.ActiveSlotIndex, null);
+                }
+            }
+        }
     }
 
     // ==========================================
@@ -75,89 +217,110 @@ public class HotbarController : MonoBehaviour, IItemContainer
 
     public BaseItemDataSO GetCurrentItem()
     {
-        return model.GetActiveItem();
+        EnsureModelInitialized();
+        return model?.GetActiveItem();
     }
     public int GetCurrentQuantity()
     {
-        return model.GetCurrentQuantity();
+        EnsureModelInitialized();
+        return model != null ? model.GetCurrentQuantity() : 0;
     }
 
     public bool TryPickupItem(Vector2 mousePosition, out BaseItemDataSO itemData, out int quantity, out int rotation, out object sourceContext)
     {
+        EnsureModelInitialized();
         itemData = null;
         quantity = 0;
         rotation = 0;
         sourceContext = null;
 
-        int slotIndex = view.GetSlotIndexAtPosition(mousePosition);
-        if (slotIndex == -1)
+        if (model == null)
             return false;
 
-        HotbarSlot slot = model.Slots[slotIndex];
-        if (slot != null && slot.itemData != null)
+        int slotIndex = view.GetSlotIndexAtPosition(mousePosition);
+        if (slotIndex != -1 && model.Slots[slotIndex] != null)
         {
-            itemData = slot.itemData;
-            quantity = slot.quantity;
-            rotation = 0; // Hotbar không có tính năng xoay đồ
-            sourceContext = slotIndex; // Lưu lại Số thứ tự ô
+            // Lấy dữ liệu item để tạo icon kéo thả
+            itemData = model.Slots[slotIndex];
 
-            // Nhấc lên = Xóa khỏi Hotbar
+            // Đặt quantity = 0 để hệ thống hiểu đây chỉ là Shortcut (Ghost Item), không phải đồ thật.
+            // Nếu người chơi thả ra ngoài, đồ sẽ không bị vứt thật ra đất.
+            quantity = 0;
+
+            sourceContext = slotIndex;
+
+            // Xóa ngay lập tức khỏi Hotbar khi bắt đầu nhấc lên
             model.AssignItemToSlot(slotIndex, null);
-
             return true;
         }
+
         return false;
     }
 
     public bool TryDropItem(Vector2 mousePosition, BaseItemDataSO itemData, int quantity, int rotation)
     {
+        EnsureModelInitialized();
+        if (model == null)
+            return false;
+
         int slotIndex = view.GetSlotIndexAtPosition(mousePosition);
         if (slotIndex == -1)
             return false;
 
-        // Nếu ô đó đang có đồ khác thì khoan cho thả (Trong tương lai bạn có thể code tráo đồ ở đây)
-        if (model.Slots[slotIndex] != null)
-            return false;
+        model.AssignItemToSlot(slotIndex, itemData);
 
-        if (itemData.width > 1 || itemData.height > 1)
-        {
-            // Hotbar chỉ nhận đồ 1x1, không nhận đồ lớn hơn
-            return false;
-        }
-
-        // Gán đồ vào ô
-        model.AssignItemToSlot(slotIndex, itemData, quantity);
-        return true;
+        return false; // Trả về false để DragDropManager không trừ số lượng đồ trên tay (vì đây chỉ là gán Shortcut)
     }
 
     public void RevertItem(object sourceContext, BaseItemDataSO itemData, int quantity, int rotation)
     {
-        if (sourceContext is int originalSlotIndex)
-        {
-            model.AssignItemToSlot(originalSlotIndex, itemData, quantity);
-        }
+        // Not needed for hotbar shortcuts
+        // Chủ ý bỏ trống: Khi kéo hụt hoặc vứt ra ngoài, Shortcut sẽ tự mất (Gỡ gán)
     }
 
-    public void RemoveActiveItem(int quantity)
+    // ==========================================
+    // TÍNH NĂNG SAVE/LOAD GAME (ISaveable)
+    // ==========================================
+    public void LoadData(GameData data)
     {
-        if (model.ActiveSlotIndex >= 0 && model.ActiveSlotIndex < model.MaxSlots)
+        EnsureModelInitialized();
+        if (model == null || itemDatabase == null) return;
+
+        itemDatabase.Initialize();
+
+        // Xóa hotbar cũ
+        for (int i = 0; i < model.MaxSlots; i++)
         {
-            HotbarSlot activeSlot = model.Slots[model.ActiveSlotIndex];
-            if (activeSlot != null)
+            model.AssignItemToSlot(i, null);
+        }
+
+        if (data.hotbarData != null)
+        {
+            for (int i = 0; i < data.hotbarData.Count && i < model.MaxSlots; i++)
             {
-                activeSlot.quantity -= quantity;
-                if (activeSlot.quantity <= 0)
+                string itemID = data.hotbarData[i].itemID;
+                if (!string.IsNullOrEmpty(itemID) && itemDatabase.TryGet(itemID, out BaseItemDataSO item))
                 {
-                    // Xóa ô nếu số lượng <= 0
-                    model.AssignItemToSlot(model.ActiveSlotIndex, null);
-                }
-                else
-                {
-                    // Cập nhật lại số lượng
-                    model.AssignItemToSlot(model.ActiveSlotIndex, activeSlot.itemData, activeSlot.quantity);
+                    model.AssignItemToSlot(i, item);
                 }
             }
         }
+        if (view != null) view.RefreshAllSlots();
     }
 
+    public void SaveData(ref GameData data)
+    {
+        EnsureModelInitialized();
+        if (model == null) return;
+
+        data.hotbarData.Clear();
+        for (int i = 0; i < model.MaxSlots; i++)
+        {
+            BaseItemDataSO item = model.Slots[i];
+            data.hotbarData.Add(new HotbarSlotSaveData 
+            { 
+                itemID = item != null ? item.GetKey() : "" 
+            });
+        }
+    }
 }
