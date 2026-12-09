@@ -7,12 +7,13 @@ public class MoveComponent : MonoBehaviour
     [SerializeField] private MovementDataSO moveControlData;
     [SerializeField] private float currentWalkSpeed;
     [SerializeField] private float currentSprintSpeed;
+    [SerializeField] private float currentJogSpeed;
     [SerializeField] private float rotationSpeed = 20f;
     [Header("Physics (CharacterController)")]
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private float pushForce = 2.0f;
     [SerializeField] private float smoothMoveTime = 0.1f; // Thời gian gia tốc
-    
+
     private float verticalVelocity;
     private float currentSpeed;
     private float speedVelocity;
@@ -28,10 +29,11 @@ public class MoveComponent : MonoBehaviour
         // Tự động kết nối với Hub khi game bắt đầu
         currentWalkSpeed = moveControlData.MoveSpeed;
         currentSprintSpeed = moveControlData.SprintSpeed;
+        currentJogSpeed = moveControlData.JogSpeed;
         controller = GetComponent<PlayerController>();
     }
     // Hàm này sẽ được gọi từ trong Update() hoặc FixedUpdate() của các State (WalkState, SprintState)
-    public void HandleMovement(bool isSprinting, bool blockInput = false)
+    public void HandleMovement(bool isSprinting, bool isJogging, bool isWalking, bool blockInput = false)
     {
         // 1. Lấy dữ liệu Input từ Hub. Nếu blockInput = true, ép input về 0 (không cho điều khiển)
         Vector2 inputDir = blockInput ? Vector2.zero : controller.MoveInput;
@@ -57,7 +59,7 @@ public class MoveComponent : MonoBehaviour
         float targetSpeed = 0f;
         if (inputDir != Vector2.zero)
         {
-            targetSpeed = isSprinting ? currentSprintSpeed : currentWalkSpeed;
+            targetSpeed = isSprinting ? currentSprintSpeed : isJogging ? currentJogSpeed : isWalking ? currentWalkSpeed : 0f;
         }
         currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref speedVelocity, smoothMoveTime);
 

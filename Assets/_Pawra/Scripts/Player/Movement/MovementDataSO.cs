@@ -7,4 +7,5 @@ public class MovementDataSO : ScriptableObject
     public float MoveSpeed;
     public float SprintSpeed;
     public int SprintStaminaCost;
+    public float JogSpeed; // Tốc độ chạy chậm hơn sprint, nhưng nhanh hơn walk
 }

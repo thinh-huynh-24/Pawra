@@ -2,6 +2,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using TMPro;
+[System.Serializable]
+public struct InventoryLevelUI
+{
+    public int level;
+    public GameObject levelPanel; // Panel tương ứng với cấp này
+}
 
 public class InventoryView : MonoBehaviour
 {
@@ -9,22 +15,47 @@ public class InventoryView : MonoBehaviour
     public RectTransform gridPanel;
     public int cellSize = 50;
 
+    [Header("Upgrade System")]
+    public List<InventoryLevelUI> levelUIs;
+
     // Mapping from InventorySlot to its visual representation (GameObject)
     private Dictionary<InventorySlot, GameObject> slotToVisualMap = new Dictionary<InventorySlot, GameObject>();
+
+    // Cập nhật giao diện Balo (Controller gọi)
+    public void SetBackpackVisualLevel(int currentLevel)
+    {
+        foreach (var ui in levelUIs)
+        {
+            if (ui.levelPanel != null)
+            {
+                ui.levelPanel.SetActive(ui.level == currentLevel);
+            }
+        }
+    }
 
     // Check if the mouse is over the inventory grid panel
     public bool IsMouseOver(Vector2 mousePosition)
     {
-        return RectTransformUtility.RectangleContainsScreenPoint(gridPanel, mousePosition);
+        Canvas canvas = gridPanel.GetComponentInParent<Canvas>();
+        Camera cam = (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : canvas?.worldCamera;
+        return RectTransformUtility.RectangleContainsScreenPoint(gridPanel, mousePosition, cam);
     }
 
     //Get the grid position based on the mouse position
     public Vector2Int GetGridPosition(Vector2 mousePosition)
     {
         Vector2 localPoint;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(gridPanel, mousePosition, null, out localPoint);
-        int x = Mathf.FloorToInt(localPoint.x / cellSize);
-        int y = Mathf.FloorToInt(localPoint.y / cellSize);
+        Canvas canvas = gridPanel.GetComponentInParent<Canvas>();
+        Camera cam = (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : canvas?.worldCamera;
+        
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(gridPanel, mousePosition, cam, out localPoint);
+        
+        // Điều chỉnh tọa độ local dựa trên Pivot của Panel (để gốc luôn là góc dưới cùng bên trái)
+        float adjustedX = localPoint.x + (gridPanel.rect.width * gridPanel.pivot.x);
+        float adjustedY = localPoint.y + (gridPanel.rect.height * gridPanel.pivot.y);
+
+        int x = Mathf.FloorToInt(adjustedX / cellSize);
+        int y = Mathf.FloorToInt(adjustedY / cellSize);
         return new Vector2Int(x, y);
     }
 
@@ -157,6 +188,11 @@ public class InventoryView : MonoBehaviour
             Vector3 worldPosition = gridArray.GetWorldPosition(gridPosition.x, gridPosition.y);
             worldPosition.x += cellSize / 2f;
             worldPosition.y += cellSize / 2f;
+            
+            // Điều chỉnh vị trí hiển thị dựa theo Pivot của Grid Panel (đảm bảo luôn khớp lưới)
+            worldPosition.x -= gridPanel.rect.width * gridPanel.pivot.x;
+            worldPosition.y -= gridPanel.rect.height * gridPanel.pivot.y;
+
             visual.GetComponent<RectTransform>().anchoredPosition = worldPosition;
         }
     }

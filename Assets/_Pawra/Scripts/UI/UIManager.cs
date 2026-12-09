@@ -6,6 +6,10 @@ public class UIManager : MonoBehaviour
     [Header("Input Settings")]
     [SerializeField] private InputReader inputReader;
 
+    [Header("UI Elements")]
+    [SerializeField] private GameObject hud;
+    [SerializeField] private GameObject uiBackGound;
+
     [Header("Event Channels")]
     [SerializeField] private VoidEventChannelSO onToggleInventoryEventChannel;
 
@@ -172,10 +176,22 @@ public class UIManager : MonoBehaviour
     /// </summary>
     private void UpdateInputMode()
     {
+        bool hasViewOpen = viewStack.Count > 0;
+
+        if (hud != null)
+        {
+            hud.SetActive(!hasViewOpen);
+        }
+
+        if (uiBackGound != null)
+        {
+            uiBackGound.SetActive(hasViewOpen);
+        }
+
         if (inputReader == null)
             return;
 
-        if (viewStack.Count > 0)
+        if (hasViewOpen)
         {
             // Đang có UI mở -> Tắt đi lại của Player, bật UI Input
             // Ở đây vì bạn có thêm một InputMap riêng cho Inventory nên tôi ưu tiên dùng hàm chung này,

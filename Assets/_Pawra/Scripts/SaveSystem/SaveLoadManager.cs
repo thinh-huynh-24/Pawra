@@ -29,7 +29,7 @@ public class SaveLoadManager : MonoBehaviour
     {
         // Khởi tạo File Handler trỏ tới thư mục lưu trữ mặc định của hệ điều hành
         this.dataHandler = new FileDataHandler(Application.persistentDataPath, fileName);
-        
+
         // Đợi một chút để đảm bảo tất cả các script khác (Inventory, UI, Managers...) đã chạy Awake/Start và đăng ký sự kiện thành công
         yield return new WaitForSeconds(0.1f);
 

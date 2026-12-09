@@ -12,6 +12,11 @@ public class LightingManager : MonoBehaviour
     [SerializeField] private Vector3 sunTransform; // Hiển thị góc xoay để debug
     [HideInInspector] public bool isBakingMode = false;
 
+    [Header("Reflection Probe")]
+    [Tooltip("Reflection Probe chạy realtime, sẽ cập nhật 1 lần mỗi giờ trong game")]
+    [SerializeField] private ReflectionProbe mainReflectionProbe;
+    private int lastHourForReflection = -1;
+
     [Header("Cấu hình Debug")]
     [Tooltip("Khi bật, bạn có thể xoay Directional Light trong Editor và thời gian/màu sắc sẽ update theo")]
     [SerializeField] private bool debugBySunRotation = false;
@@ -200,6 +205,21 @@ public class LightingManager : MonoBehaviour
             if (moonLight != null)
             {
                 moonLight.intensity = lightingPreset.LightingData.MoonIntensity.Evaluate(timeNormalized);
+            }
+        }
+
+        // --- CẬP NHẬT REFLECTION PROBE KHI SANG GIỜ MỚI ---
+        if (mainReflectionProbe != null)
+        {
+            int currentHour = Mathf.FloorToInt(timeNormalized * 24f) % 24;
+            if (currentHour != lastHourForReflection)
+            {
+                lastHourForReflection = currentHour;
+                // Nếu game đang chạy, ra lệnh cho probe vẽ lại cảnh vật
+                if (Application.isPlaying)
+                {
+                    mainReflectionProbe.RenderProbe();
+                }
             }
         }
 

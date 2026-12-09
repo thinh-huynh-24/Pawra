@@ -110,7 +110,11 @@ public class HotbarController : MonoBehaviour, IItemContainer, ISaveable
         EnsureModelInitialized();
         if (model != null)
         {
-            // Cập nhật model: Nếu đồ bị vứt hết hoặc sử dụng hết, tự động gỡ khỏi hotbar
+            // [ĐÃ SỬA LỖI]: Bỏ tính năng tự động xóa shortcut khi số lượng = 0.
+            // Nhờ vậy, khi bạn nhấc món đồ lên (quantity tạm thời = 0), shortcut vẫn nằm chờ trên Hotbar (Ghost item).
+            // Khi bạn đặt món đồ xuống lại kho, số lượng sẽ tự động cập nhật lại đúng như cũ!
+            // Nếu người chơi muốn xóa shortcut, họ có thể tự kéo nó ra khỏi Hotbar.
+            /*
             for (int i = 0; i < model.MaxSlots; i++)
             {
                 if (model.Slots[i] != null && model.GetQuantityAtSlot(i) <= 0)
@@ -118,6 +122,7 @@ public class HotbarController : MonoBehaviour, IItemContainer, ISaveable
                     model.AssignItemToSlot(i, null);
                 }
             }
+            */
 
             // Đồng bộ luôn số lượng của vật phẩm đang cầm trên tay (nếu có nhặt thêm/vứt bớt)
             HandleSlotDataChanged(model.ActiveSlotIndex, model.GetActiveItem());
@@ -197,11 +202,13 @@ public class HotbarController : MonoBehaviour, IItemContainer, ISaveable
                 // Consume the item from the inventory and update the hotbar model if the quantity reaches zero
                 inventory.Model.ConsumeItemAnywhere(activeItem, quantity);
 
-                // If the quantity of the active item is zero after consumption, clear the slot in the hotbar model
+                // [ĐÃ SỬA LỖI]: Bỏ tự động xóa để giữ lại Ghost Item trên Hotbar
+                /*
                 if (model.GetCurrentQuantity() <= 0)
                 {
                     model.AssignItemToSlot(model.ActiveSlotIndex, null);
                 }
+                */
             }
         }
     }

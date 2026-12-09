@@ -12,7 +12,7 @@ public class InteractPlayerStateSO : BasePlayerStateSO
     public override void UpdatePlayerState(PlayerController playerController)
     {
         // Cần gọi HandleMovement để áp dụng trọng lực. Truyền true để KHÓA di chuyển ngang và đứng khựng lại
-        playerController.MoveComponent.HandleMovement(false, true);
+        playerController.MoveComponent.HandleMovement(false, false, false, true);
     }
 
     public override void ExitPlayerState(PlayerController playerController)

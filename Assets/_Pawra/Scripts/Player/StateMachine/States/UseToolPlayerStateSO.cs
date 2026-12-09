@@ -32,7 +32,7 @@ public class UseToolPlayerStateSO : BasePlayerStateSO
         // Chỉ để lại Fallback thời gian dài để chống kẹt.
 
         // Cần gọi HandleMovement để áp dụng trọng lực. Truyền true để KHÓA di chuyển ngang và đứng khựng lại
-        playerController.MoveComponent.HandleMovement(false, true);
+        playerController.MoveComponent.HandleMovement(false, false, false, true);
 
         // Fallback: Nếu kẹt trong state này quá 2 giây mà Animation Event bị bỏ qua, tự động thoát (chống đứng hình)
         if (Time.time - stateStartTime > 2.0f)

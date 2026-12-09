@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 524bfc153a556cb4bbc209b0900be242, type: 3}
   m_Name: MovementData
   m_EditorClassIdentifier: Assembly-CSharp::MovementDataSO
-  MoveSpeed: 3.6
-  SprintSpeed: 5.6
-  SprintStaminaCost: 1
+  MoveSpeed: 1.5
+  SprintSpeed: 6
+  SprintStaminaCost: 7
+  JogSpeed: 4

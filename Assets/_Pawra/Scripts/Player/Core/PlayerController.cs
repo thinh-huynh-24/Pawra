@@ -10,6 +10,7 @@ public class PlayerController : BaseStateManager, ISaveable
     [Tooltip("Tự động lấy trong children")]
     public Animator Anim { get; private set; }
     public Transform CameraTransform;
+    MeshFilter filter;
 
     [Header("--- SUB-SYSTEMS ---")]
     [Tooltip("Các module chức năng, sẽ tự động lấy từ GameObject hoặc gán tay")]
@@ -33,6 +34,7 @@ public class PlayerController : BaseStateManager, ISaveable
     public bool IsWalking { get; set; }
     public bool IsInteracting { get; set; }
     public bool IsUsingTool { get; set; }
+    public bool IsJogging { get; set; }
 
     [Header("--- STATE MACHINE ---")]
     [SerializeField] private PlayerStateDataBaseSO playerStateDatabase;
@@ -47,6 +49,7 @@ public class PlayerController : BaseStateManager, ISaveable
         // Khởi tạo các Core Components một cách tự động
         CC = GetComponent<CharacterController>();
         Anim = GetComponentInChildren<Animator>();
+        filter = GetComponent<MeshFilter>();
 
         // Nếu bạn muốn tự động lấy các sub-system, có thể dùng GetComponent ở đây
         // MoveControl = GetComponent<PlayerMoveControl>();
@@ -75,6 +78,7 @@ public class PlayerController : BaseStateManager, ISaveable
         {
             inputReader.MoveEvent += OnMoveInput;
             inputReader.SprintEvent += OnSprintInput;
+            inputReader.WalkEvent += OnWalkInput;
             inputReader.InteractEvent += OnInteractInput;
             inputReader.UseToolsEvent += HandleUseTool;
         }
@@ -86,6 +90,7 @@ public class PlayerController : BaseStateManager, ISaveable
         {
             inputReader.MoveEvent -= OnMoveInput;
             inputReader.SprintEvent -= OnSprintInput;
+            inputReader.WalkEvent -= OnWalkInput;
             inputReader.InteractEvent -= OnInteractInput;
             // inputReader.SwitchToolEvent -= HandleSwitchTool;
             inputReader.UseToolsEvent -= HandleUseTool;
@@ -107,9 +112,21 @@ public class PlayerController : BaseStateManager, ISaveable
         else
         {
 
-            if (!IsSprinting)
+            if (IsSprinting)
+            {
+                SwitchState("Sprinting");
+            }
+            else if (IsWalking)
             {
                 SwitchState("Walking");
+            }
+            else if (IsJogging)
+            {
+                SwitchState("Jogging");
+            }
+            else
+            {
+                SwitchState("Jogging");
             }
         }
     }
@@ -126,10 +143,25 @@ public class PlayerController : BaseStateManager, ISaveable
 
         if (IsSprinting)
         {
-            SwitchState("Walking");
+            SwitchState("Jogging");
+            return;
         }
 
         SwitchState("Sprinting");
+    }
+
+    private void OnWalkInput()
+    {
+        if (IsUsingTool || IsInteracting)
+            return;
+
+        if (IsWalking)
+        {
+            SwitchState("Jogging");
+            return;
+        }
+
+        SwitchState("Walking");
     }
 
     private void OnInteractInput()
@@ -169,9 +201,21 @@ public class PlayerController : BaseStateManager, ISaveable
             {
                 SwitchState("Idle");
             }
-            else
+            else if (IsSprinting)
+            {
+                SwitchState("Sprinting");
+            }
+            else if (IsWalking)
             {
                 SwitchState("Walking");
+            }
+            else if (IsJogging)
+            {
+                SwitchState("Jogging");
+            }
+            else
+            {
+                SwitchState("Jogging");
             }
         }
 
@@ -184,9 +228,21 @@ public class PlayerController : BaseStateManager, ISaveable
         {
             SwitchState("Idle");
         }
-        else
+        else if (IsSprinting)
+        {
+            SwitchState("Sprinting");
+        }
+        else if (IsWalking)
         {
             SwitchState("Walking");
+        }
+        else if (IsJogging)
+        {
+            SwitchState("Jogging");
+        }
+        else
+        {
+            SwitchState("Jogging");
         }
     }
 
@@ -198,6 +254,40 @@ public class PlayerController : BaseStateManager, ISaveable
     public void OnInteractAnimationUse()
     {
         (GetCurrentPlayerState() as InteractPlayerStateSO)?.OnInteractAnimationEnded(this);
+    }
+
+    // --- CẬP NHẬT TRỌNG SỐ BLEND TREE LIÊN TỤC ---
+    protected override void Update()
+    {
+        base.Update();
+
+        if (Anim == null || currentToolVariable == null)
+            return;
+
+        // Xác định trọng số mục tiêu cho từng món đồ
+        float targetEmpty = 1f;
+        float targetWateringCan = 0f;
+        float targetHoe = 0f;
+
+        if (currentToolVariable.currentTool is IToolItemData toolData)
+        {
+            if (toolData.ToolType == FarmTool.WateringCan)
+            {
+                targetEmpty = 0f;
+                targetWateringCan = 1f;
+            }
+            else if (toolData.ToolType == FarmTool.Hoe)
+            {
+                targetEmpty = 0f;
+                targetHoe = 1f;
+            }
+        }
+
+        // Lerp mượt mà các thông số trong Animator
+        float speed = 10f * Time.deltaTime;
+        Anim.SetFloat("Weight_Empty", Mathf.Lerp(Anim.GetFloat("Weight_Empty"), targetEmpty, speed));
+        Anim.SetFloat("Weight_WateringCan", Mathf.Lerp(Anim.GetFloat("Weight_WateringCan"), targetWateringCan, speed));
+        Anim.SetFloat("Weight_Hoe", Mathf.Lerp(Anim.GetFloat("Weight_Hoe"), targetHoe, speed));
     }
 
     // Tiện ích: Lấy state hiện tại một cách an toàn cho các module khác kiểm tra

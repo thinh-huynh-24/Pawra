@@ -13,24 +13,10 @@ public class WalkingPlayerStateSO : BasePlayerStateSO
     {
         if (playerController.Anim != null)
         {
-            // Truyền trực tiếp vận tốc vật lý hiện tại vào Animator để chuyển đổi animation mượt mà nhất
-            playerController.Anim.SetFloat("Speed", playerController.MoveComponent.CurrentSpeed);
-            if (playerController.currentToolVariable.currentTool != null)
-            {
-                if (playerController.currentToolVariable.currentTool is IToolItemData toolData && toolData.ToolType == FarmTool.WateringCan)
-                {
-                    playerController.Anim.SetFloat("WalkVariable", 2f, 0.1f, Time.deltaTime);
-                }
-                else if (playerController.currentToolVariable.currentTool is IToolItemData toolData2 && toolData2.ToolType == FarmTool.Hoe)
-                {
-                    playerController.Anim.SetFloat("WalkVariable", 3f, 0.1f, Time.deltaTime);
-                }
-
-            }
-            else
-            { playerController.Anim.SetFloat("WalkVariable", 1f, 0.1f, Time.deltaTime); }
+            // Truyền vận tốc vào Animator với dampTime để chuyển đổi animation mượt mà
+            playerController.Anim.SetFloat("Speed", playerController.MoveComponent.CurrentSpeed, 0.1f, Time.deltaTime);
         }
-        playerController.MoveComponent.HandleMovement(playerController.IsSprinting);
+        playerController.MoveComponent.HandleMovement(playerController.IsSprinting, playerController.IsJogging, playerController.IsWalking);
     }
 
 

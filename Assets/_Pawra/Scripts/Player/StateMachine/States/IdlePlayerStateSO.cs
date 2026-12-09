@@ -14,26 +14,12 @@ public class IdlePlayerStateSO : BasePlayerStateSO
 
         if (playerController.Anim != null)
         {
-            // Truyền trực tiếp vận tốc vật lý hiện tại vào Animator để chuyển đổi animation mượt mà nhất
-            playerController.Anim.SetFloat("Speed", playerController.MoveComponent.CurrentSpeed);
-            if (playerController.currentToolVariable.currentTool != null)
-            {
-                if (playerController.currentToolVariable.currentTool is IToolItemData toolData && toolData.ToolType == FarmTool.WateringCan)
-                {
-                    playerController.Anim.SetFloat("IdleVariable", 1f, 0.1f, Time.deltaTime);
-                }
-                else if (playerController.currentToolVariable.currentTool is IToolItemData toolData2 && toolData2.ToolType == FarmTool.Hoe)
-                {
-                    playerController.Anim.SetFloat("IdleVariable", 2f, 0.1f, Time.deltaTime);
-                }
-
-            }
-            else
-            { playerController.Anim.SetFloat("IdleVariable", 0f, 0.1f, Time.deltaTime); }
+            // Truyền vận tốc vào Animator với dampTime để chuyển đổi animation mượt mà
+            playerController.Anim.SetFloat("Speed", playerController.MoveComponent.CurrentSpeed, 0.1f, Time.deltaTime);
         }
 
         // Cần gọi HandleMovement để áp dụng trọng lực ngay cả khi Idle
-        playerController.MoveComponent.HandleMovement(false);
+        playerController.MoveComponent.HandleMovement(false, false, false, true);
     }
 
 

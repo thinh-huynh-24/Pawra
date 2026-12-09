@@ -12,6 +12,7 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
     public event Action InteractEvent;
     public event Action<Vector2> LookEvent;
     public event Action SprintEvent;
+    public event Action WalkEvent;
     // public event Action<int> QuickSlotPressedEvent;
     public event Action<bool> SwitchSlotEvent;
     public bool IsPlayerInputActive => _inputActions != null && _inputActions.Player.enabled;
@@ -46,6 +47,13 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
 
     private void OnEnable()
     {
+#if UNITY_EDITOR
+        // Ngăn việc khởi tạo Input System khi ở Edit Mode để tránh lỗi Destroy() khi OnDisable()
+        if (!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            return;
+        }
+#endif
         if (_inputActions == null)
         {
             _inputActions = new PlayerInputActions();
@@ -229,6 +237,12 @@ public class InputReader : ScriptableObject, PlayerInputActions.IPlayerActions, 
                 SwitchSlotEvent?.Invoke(false);
             }
         }
+    }
+
+    public void OnWalk(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            WalkEvent?.Invoke();
     }
 
     // --- THỰC THI INTERFACE CHO MAP: UI ---
