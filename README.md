@@ -3,7 +3,7 @@
 ## Thông tin dự án
 
 - **Tên dự án:** Pawra
-- **Tác giả:** Huỳnh Quang Thịnh (MSSV: 2213273)
+- **Tác giả:** Huỳnh Quang Thịnh
 - **Nền tảng:** PC (Windows)
 - **Game Engine:** Unity `6000.4.10f1` (Universal Render Pipeline - URP)
 - **Ngôn ngữ lập trình:** C#
