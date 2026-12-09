@@ -14,7 +14,7 @@
 
 Bản báo cáo đồ án:
 
-- [Báo cáo Đồ án Tốt nghiệp — DATN_Pawra Của Tôi_2.pdf](Report/DATN_Pawra%20C%E1%BB%A7a%20T%C3%B4i_2.pdf)
+- [Báo cáo Đồ án Tốt nghiệp Pawra.pdf](Report/B%C3%A1o%20c%C3%A1o%20%C4%90%E1%BB%93%20%C3%A1n%20T%E1%BB%91t%20nghi%E1%BB%87p%20Pawra.pdf)
 
 ---
 
