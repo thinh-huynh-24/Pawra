@@ -28,10 +28,10 @@ Pawra/
 │   │   ├── Materials/         # Vật liệu môi trường, nhân vật, hiệu ứng
 │   │   ├── Prefabs/           # Prefabs nhân vật và đối tượng game
 │   │   ├── ScriptableObjects/ # Dữ liệu cấu hình (Camera, Farming, Player...)
-│   │   └── Scripts/           # Mã nguồn C# chia theo phân hệ
-│   ├── Scenes/                # Scene chính (GamePlay.unity) và dữ liệu Lighting
+│   │   └── Scripts/           # Mã nguồn C#
+│   ├── Scenes/                # Scene chính và dữ liệu Lighting
 │   └── Settings/              # Cấu hình URP, Lighting Settings
-├── Packages/                  # Danh sách gói Unity (manifest.json)
+├── Packages/                  # Danh sách gói Unity
 ├── ProjectSettings/           # Cấu hình dự án Unity
 ├── Report/                    # Báo cáo đồ án tốt nghiệp và sơ đồ kiến trúc
 └── README.md
